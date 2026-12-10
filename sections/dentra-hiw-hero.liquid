@@ -1,0 +1,84 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-hero {
+    background-color: var(--dentra-navy);
+    padding: 80px 24px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-hero {
+      padding: 120px 24px;
+    }
+  }
+  .dentra-hiw-hero__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage);
+    margin-bottom: 20px;
+  }
+  .dentra-hiw-hero__title {
+    font-family: var(--dentra-display);
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 400;
+    color: var(--dentra-warm-white);
+    max-width: 720px;
+    margin: 0 auto 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-hero__title {
+      font-size: 52px;
+    }
+  }
+  .dentra-hiw-hero__subtitle {
+    font-family: var(--dentra-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--dentra-warm-white);
+    opacity: 0.85;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+</style>
+
+<section class="dentra-hiw-hero">
+  <div class="dentra-hiw-hero__eyebrow">{{ section.settings.eyebrow }}</div>
+  <h1 class="dentra-hiw-hero__title">{{ section.settings.title }}</h1>
+  <p class="dentra-hiw-hero__subtitle">{{ section.settings.subtitle }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "HIW Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Science Behind the Spray"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How Lead & Paw Dental Spray Works"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Most dental products never reach the real problem. Ours does. Here's why that matters — and what it means for your dog."
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW Hero"
+    }
+  ]
+}
+{% endschema %}

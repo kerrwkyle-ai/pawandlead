@@ -1,0 +1,124 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hp-steps {
+    padding: 64px 24px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-hp-steps { padding: 96px 24px; }
+  }
+  .dentra-hp-steps__inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .dentra-hp-steps__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hp-steps__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 48px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hp-steps__title { font-size: 40px; }
+  }
+  .dentra-hp-steps__grid {
+    display: grid;
+    gap: 24px;
+    text-align: left;
+  }
+  @media (min-width: 750px) {
+    .dentra-hp-steps__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+  .dentra-hp-step {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 28px 24px;
+  }
+  .dentra-section--stone .dentra-hp-step {
+    background-color: var(--dentra-warm-white);
+  }
+  .dentra-hp-step__number {
+    font-family: var(--dentra-display);
+    font-size: 32px;
+    color: var(--dentra-sage);
+    margin-bottom: 12px;
+  }
+  .dentra-hp-step__title {
+    font-family: var(--dentra-ui);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 8px;
+  }
+  .dentra-hp-step__body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+</style>
+
+<section class="dentra-hp-steps" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-hp-steps__inner">
+    <div class="dentra-hp-steps__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hp-steps__title">{{ section.settings.title }}</h2>
+    <div class="dentra-hp-steps__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-hp-step" {{ block.shopify_attributes }}>
+          <div class="dentra-hp-step__number">{{ forloop.index }}</div>
+          <div class="dentra-hp-step__title">{{ block.settings.step_title }}</div>
+          <p class="dentra-hp-step__body">{{ block.settings.step_body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HP Steps",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How It Works" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Three Steps. Ten Seconds. Done." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "step_title", "label": "Title" },
+        { "type": "textarea", "id": "step_body", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "HP Steps",
+    "blocks": [
+      { "type": "step", "settings": { "step_title": "Lift the lip", "step_body": "Gently lift your dog's lip to expose the teeth and gum line." } },
+      { "type": "step", "settings": { "step_title": "Spray the gum line", "step_body": "2–3 sprays each side, aimed where the teeth meet the gums." } },
+      { "type": "step", "settings": { "step_title": "Let it work", "step_body": "No rinsing needed. Avoid food and water for 30 minutes." } }
+    ]
+  }]
+}
+{% endschema %}

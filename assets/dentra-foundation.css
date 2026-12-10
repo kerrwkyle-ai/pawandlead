@@ -1,0 +1,302 @@
+/* ============================================
+   LEAD & PAW — "Still Current" Brand System
+   Foundation CSS — All tokens, typography,
+   section shells, button spec, Dawn overrides
+   ============================================ */
+
+/* --- Colour Tokens --- */
+:root {
+  --dentra-navy: #1A2540;
+  --dentra-warm-white: #FDFAF6;
+  --dentra-stone: #F3F0EB;
+  --dentra-sage: #7A9E7E;
+  --dentra-sage-dark: #5E826A;
+  --dentra-sage-light: #EAF0EC;
+  --dentra-deep: #111827;
+  --dentra-border: #E0DBD4;
+}
+
+/* --- Typography Tokens --- */
+:root {
+  --dentra-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --dentra-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dentra-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Type Scale --- */
+
+/* Display — hero headlines only */
+.dentra-display {
+  font-family: var(--dentra-display);
+  font-size: 48px;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--dentra-navy);
+}
+@media (max-width: 749px) {
+  .dentra-display {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+}
+
+/* H1 */
+.dentra-h1 {
+  font-family: var(--dentra-display);
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--dentra-navy);
+}
+@media (max-width: 749px) {
+  .dentra-h1 {
+    font-size: 30px;
+  }
+}
+
+/* H2 */
+.dentra-h2 {
+  font-family: var(--dentra-display);
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 400;
+  color: var(--dentra-navy);
+}
+@media (max-width: 749px) {
+  .dentra-h2 {
+    font-size: 26px;
+  }
+}
+
+/* H3 */
+.dentra-h3 {
+  font-family: var(--dentra-ui);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--dentra-navy);
+}
+@media (max-width: 749px) {
+  .dentra-h3 {
+    font-size: 19px;
+  }
+}
+
+/* H4 */
+.dentra-h4 {
+  font-family: var(--dentra-ui);
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--dentra-navy);
+}
+
+/* Body Large */
+.dentra-body-lg {
+  font-family: var(--dentra-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--dentra-deep);
+}
+
+/* Body */
+.dentra-body {
+  font-family: var(--dentra-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dentra-deep);
+}
+
+/* Body Small */
+.dentra-body-sm {
+  font-family: var(--dentra-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dentra-deep);
+}
+
+/* Caption */
+.dentra-caption {
+  font-family: var(--dentra-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--dentra-deep);
+  opacity: 0.7;
+}
+
+/* Eyebrow */
+.dentra-eyebrow {
+  font-family: var(--dentra-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dentra-sage-dark);
+}
+
+/* --- Section Shells --- */
+
+.dentra-section--warm {
+  background-color: var(--dentra-warm-white);
+}
+
+.dentra-section--stone {
+  background-color: var(--dentra-stone);
+}
+
+.dentra-section--navy {
+  background-color: var(--dentra-navy);
+}
+
+.dentra-section--sage-light {
+  background-color: var(--dentra-sage-light);
+}
+
+/* Section padding */
+.dentra-section-padding {
+  padding: 64px 24px;
+}
+@media (min-width: 750px) {
+  .dentra-section-padding {
+    padding: 96px 24px;
+  }
+}
+
+/* Content container */
+.dentra-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dentra-container--narrow {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.dentra-container--medium {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* --- Dawn Overrides --- */
+
+/* Remove pure white background */
+body,
+.shopify-section,
+.main-content {
+  background-color: var(--dentra-warm-white);
+}
+
+/* Override Dawn heading fonts */
+h1, h2, .h1, .h2,
+h1.product__title,
+.product__title {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+}
+
+h3, h4, h5, h6, .h3, .h4, .h5, .h6 {
+  font-family: var(--dentra-ui);
+}
+
+/* Override Dawn body font */
+body,
+p,
+li,
+td,
+input,
+textarea,
+select,
+button,
+.rte {
+  font-family: var(--dentra-body);
+  color: var(--dentra-deep);
+}
+
+/* Override Dawn button styles */
+.button,
+.shopify-challenge__button,
+.btn,
+button.button {
+  font-family: var(--dentra-ui);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+/* Override Dawn link colours */
+a {
+  color: var(--dentra-navy);
+}
+
+/* Override Dawn border radius */
+.card,
+.card--card,
+.card--standard {
+  border-radius: 4px;
+}
+
+input,
+textarea,
+select {
+  border-radius: 0;
+  border-color: var(--dentra-border);
+}
+
+/* Override Dawn announcement bar */
+.announcement-bar {
+  background-color: var(--dentra-navy);
+  color: var(--dentra-warm-white);
+  font-family: var(--dentra-ui);
+}
+
+/* Override Dawn header */
+.header {
+  font-family: var(--dentra-ui);
+}
+
+/* Override Dawn footer */
+.footer {
+  background-color: var(--dentra-navy);
+  color: var(--dentra-warm-white);
+}
+.footer a {
+  color: var(--dentra-warm-white);
+  opacity: 0.8;
+}
+.footer a:hover {
+  opacity: 1;
+}
+.footer h2,
+.footer .footer-block__heading {
+  color: var(--dentra-warm-white);
+  font-family: var(--dentra-ui);
+}
+
+/* --- Scroll Reveal --- */
+.dentra-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.dentra-reveal.dentra-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Utility --- */
+.dentra-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

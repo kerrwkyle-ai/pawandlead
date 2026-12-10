@@ -1,0 +1,144 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-cost {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-cost { padding: 96px 24px; }
+  }
+  .dentra-pdp-cost__inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .dentra-pdp-cost__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-pdp-cost__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-cost__title { font-size: 36px; }
+  }
+  .dentra-pdp-cost__body {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    text-align: left;
+    margin-bottom: 32px;
+  }
+  .dentra-pdp-cost__body p {
+    margin-bottom: 16px;
+  }
+  .dentra-pdp-cost__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-pdp-cost__cards {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-cost__cards {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+  }
+  .dentra-pdp-cost__card {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .dentra-pdp-cost__card-label {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dentra-deep);
+    opacity: 0.6;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dentra-pdp-cost__card-value {
+    font-family: var(--dentra-display);
+    font-size: 28px;
+    color: var(--dentra-navy);
+    margin-bottom: 4px;
+  }
+  .dentra-pdp-cost__card-note {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    color: var(--dentra-deep);
+    opacity: 0.6;
+  }
+</style>
+
+<section class="dentra-pdp-cost" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-cost__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-cost__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-cost__title">{{ section.settings.title }}</h2>
+    <div class="dentra-pdp-cost__body">{{ section.settings.body }}</div>
+    {% if section.blocks.size > 0 %}
+      <div class="dentra-pdp-cost__cards">
+        {% for block in section.blocks %}
+          <div class="dentra-pdp-cost__card" {{ block.shopify_attributes }}>
+            <div class="dentra-pdp-cost__card-label">{{ block.settings.label }}</div>
+            <div class="dentra-pdp-cost__card-value">{{ block.settings.value }}</div>
+            <div class="dentra-pdp-cost__card-note">{{ block.settings.note }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Cost Comparison",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Real Cost" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Less Than 43p a Day" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>One bottle of Lead & Paw Dental Spray lasts 4–6 weeks with daily use. That works out to less than 43p per day — less than a single dental chew, and a fraction of what a veterinary dental cleaning costs.</p><p>And unlike a dental cleaning, which addresses existing problems, the spray is a daily habit that may help prevent them from developing in the first place.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "comparison",
+      "name": "Cost card",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" },
+        { "type": "text", "id": "note", "label": "Note" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Cost Comparison",
+    "blocks": [
+      { "type": "comparison", "settings": { "label": "Lead & Paw", "value": "~43p/day", "note": "4–6 weeks per bottle" } },
+      { "type": "comparison", "settings": { "label": "Dental Chews", "value": "~60p–£1/day", "note": "One chew daily" } },
+      { "type": "comparison", "settings": { "label": "Vet Cleaning", "value": "£200–£600", "note": "Under general anaesthetic" } }
+    ]
+  }]
+}
+{% endschema %}

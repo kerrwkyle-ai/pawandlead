@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+  <rect width="800" height="1000" fill="#FDFAF6"/>
+  <text x="400" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#1A2540">What's Inside</text>
+  <rect x="80" y="200" width="640" height="170" rx="0" fill="#F3F0EB"/>
+  <circle cx="150" cy="285" r="40" fill="#7A9E7E"/>
+  <text x="150" y="295" text-anchor="middle" font-size="32">🌿</text>
+  <text x="210" y="268" font-size="22" font-weight="700" fill="#1A2540">Mint Extract</text>
+  <text x="210" y="300" font-size="18" font-weight="500" fill="#3D4553">Supports fresh breath and a clean</text>
+  <text x="210" y="325" font-size="18" font-weight="500" fill="#3D4553">oral environment</text>
+  <rect x="80" y="400" width="640" height="170" rx="0" fill="#F3F0EB"/>
+  <circle cx="150" cy="485" r="40" fill="#7A9E7E"/>
+  <text x="150" y="495" text-anchor="middle" font-size="32">🧪</text>
+  <text x="210" y="468" font-size="22" font-weight="700" fill="#1A2540">Erythritol</text>
+  <text x="210" y="500" font-size="18" font-weight="500" fill="#3D4553">Helps maintain dental hygiene by</text>
+  <text x="210" y="525" font-size="18" font-weight="500" fill="#3D4553">supporting a balanced oral microbiome</text>
+  <rect x="80" y="600" width="640" height="170" rx="0" fill="#F3F0EB"/>
+  <circle cx="150" cy="685" r="40" fill="#7A9E7E"/>
+  <text x="150" y="695" text-anchor="middle" font-size="32">💧</text>
+  <text x="210" y="668" font-size="22" font-weight="700" fill="#1A2540">Sorbitol</text>
+  <text x="210" y="700" font-size="18" font-weight="500" fill="#3D4553">Supports a clean tooth surface</text>
+  <text x="210" y="725" font-size="18" font-weight="500" fill="#3D4553">and helps reduce plaque buildup</text>
+  <text x="400" y="880" text-anchor="middle" font-size="15" font-weight="500" fill="#8A8E96">Full ingredient list available on the product page.</text>
+</svg>

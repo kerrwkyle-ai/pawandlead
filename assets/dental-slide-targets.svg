@@ -1,0 +1,27 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+  <rect width="800" height="1000" fill="#F3F0EB"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#1A2540">Where It Reaches</text>
+  <text x="400" y="130" text-anchor="middle" font-size="18" font-weight="500" fill="#3D4553">The areas chews and water additives miss</text>
+  <rect x="100" y="200" width="280" height="350" rx="0" fill="#FDFAF6" stroke="#E0DBD4" stroke-width="1"/>
+  <text x="240" y="250" text-anchor="middle" font-size="20" font-weight="700" fill="#1A2540">Dental Chews</text>
+  <text x="240" y="300" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Chewing surfaces</text>
+  <text x="240" y="325" text-anchor="middle" font-size="22" fill="#7A9E7E">✓</text>
+  <text x="240" y="365" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Gum line</text>
+  <text x="240" y="390" text-anchor="middle" font-size="22" fill="#C0392B">✗</text>
+  <text x="240" y="430" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Between teeth</text>
+  <text x="240" y="455" text-anchor="middle" font-size="22" fill="#C0392B">✗</text>
+  <text x="240" y="495" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Back molars</text>
+  <text x="240" y="520" text-anchor="middle" font-size="22" fill="#C0392B">✗</text>
+  <rect x="420" y="200" width="280" height="350" rx="0" fill="#EAF0EC" stroke="#7A9E7E" stroke-width="2"/>
+  <text x="560" y="250" text-anchor="middle" font-size="20" font-weight="700" fill="#1A2540">Dental Spray</text>
+  <text x="560" y="300" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Chewing surfaces</text>
+  <text x="560" y="325" text-anchor="middle" font-size="22" fill="#7A9E7E">✓</text>
+  <text x="560" y="365" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Gum line</text>
+  <text x="560" y="390" text-anchor="middle" font-size="22" fill="#7A9E7E">✓</text>
+  <text x="560" y="430" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Between teeth</text>
+  <text x="560" y="455" text-anchor="middle" font-size="22" fill="#7A9E7E">✓</text>
+  <text x="560" y="495" text-anchor="middle" font-size="17" font-weight="500" fill="#3D4553">Back molars</text>
+  <text x="560" y="520" text-anchor="middle" font-size="22" fill="#7A9E7E">✓</text>
+  <text x="400" y="660" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1A2540">A spray reaches every surface.</text>
+  <text x="400" y="695" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1A2540">A chew only reaches one.</text>
+</svg>

@@ -1,0 +1,144 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-diff {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-diff { padding: 96px 24px; }
+  }
+  .dentra-pdp-diff__inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-diff__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-diff__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-diff__title { font-size: 36px; }
+  }
+  .dentra-pdp-diff__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .dentra-pdp-diff__table th,
+  .dentra-pdp-diff__table td {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-pdp-diff__table th {
+    font-family: var(--dentra-ui);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--dentra-navy);
+    background-color: var(--dentra-stone);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dentra-pdp-diff__table td:first-child {
+    font-weight: 600;
+    color: var(--dentra-navy);
+    white-space: nowrap;
+  }
+  .dentra-pdp-diff__table td {
+    color: var(--dentra-deep);
+    line-height: 1.5;
+  }
+  .dentra-pdp-diff__table td:last-child {
+    color: var(--dentra-sage-dark);
+    font-weight: 500;
+  }
+  @media (max-width: 749px) {
+    .dentra-pdp-diff__table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+</style>
+
+<section class="dentra-pdp-diff" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-diff__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-diff__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-diff__title">{{ section.settings.title }}</h2>
+    <table class="dentra-pdp-diff__table">
+      <thead>
+        <tr>
+          <th>{{ section.settings.col_1_header }}</th>
+          <th>{{ section.settings.col_2_header }}</th>
+          <th>{{ section.settings.col_3_header }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in section.blocks %}
+          <tr {{ block.shopify_attributes }}>
+            <td>{{ block.settings.feature }}</td>
+            <td>{{ block.settings.others }}</td>
+            <td>{{ block.settings.ours }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Comparison Table",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Comparison" },
+    { "type": "text", "id": "title", "label": "Title", "default": "How Lead & Paw Compares" },
+    { "type": "text", "id": "col_1_header", "label": "Column 1 header", "default": "Feature" },
+    { "type": "text", "id": "col_2_header", "label": "Column 2 header", "default": "Typical Products" },
+    { "type": "text", "id": "col_3_header", "label": "Column 3 header", "default": "Lead & Paw" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature" },
+        { "type": "text", "id": "others", "label": "Others" },
+        { "type": "text", "id": "ours", "label": "Ours" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Comparison Table",
+    "blocks": [
+      { "type": "row", "settings": { "feature": "Delivery method", "others": "Indirect (chewing, drinking)", "ours": "Direct spray to gum line" } },
+      { "type": "row", "settings": { "feature": "Reaches gum line", "others": "Inconsistently", "ours": "Every application" } },
+      { "type": "row", "settings": { "feature": "Active concentration", "others": "Diluted across bowl or surface", "ours": "Full strength where applied" } },
+      { "type": "row", "settings": { "feature": "Time required", "others": "5–20 minutes", "ours": "10 seconds" } },
+      { "type": "row", "settings": { "feature": "Dog cooperation needed", "others": "Must chew or sit for brushing", "ours": "Quick lift-and-spray" } },
+      { "type": "row", "settings": { "feature": "Daily consistency", "others": "Varies with dog's mood", "ours": "Same routine every day" } }
+    ]
+  }]
+}
+{% endschema %}

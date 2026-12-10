@@ -1,0 +1,140 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-product-howto {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-howto { padding: 96px 24px; }
+  }
+  .dentra-product-howto__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-howto__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+  .dentra-product-howto__image {
+    aspect-ratio: 4 / 3;
+    background-color: var(--dentra-stone);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .dentra-product-howto__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dentra-product-howto__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 12px;
+  }
+  .dentra-product-howto__title {
+    font-family: var(--dentra-display);
+    font-size: 28px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-howto__title { font-size: 34px; }
+  }
+  .dentra-product-howto__steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: steps;
+  }
+  .dentra-product-howto__step {
+    counter-increment: steps;
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-product-howto__step:last-child {
+    border-bottom: none;
+  }
+  .dentra-product-howto__step::before {
+    content: counter(steps);
+    font-family: var(--dentra-display);
+    font-size: 24px;
+    color: var(--dentra-sage);
+    flex-shrink: 0;
+    width: 28px;
+  }
+  .dentra-product-howto__step-text {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+  }
+</style>
+
+<section class="dentra-product-howto" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-product-howto__inner">
+    <div class="dentra-product-howto__image">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+      {% endif %}
+    </div>
+    <div>
+      {% if section.settings.eyebrow != blank %}
+        <div class="dentra-product-howto__eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h2 class="dentra-product-howto__title">{{ section.settings.title }}</h2>
+      <ol class="dentra-product-howto__steps">
+        {% for block in section.blocks %}
+          <li class="dentra-product-howto__step" {{ block.shopify_attributes }}>
+            <span class="dentra-product-howto__step-text">{{ block.settings.text }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product How To",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How to Use" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Simple to Use" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Step text" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Product How To",
+    "blocks": [
+      { "type": "step", "settings": { "text": "Apply a small amount to the affected area." } },
+      { "type": "step", "settings": { "text": "Gently massage in if needed." } },
+      { "type": "step", "settings": { "text": "Use daily for best results." } }
+    ]
+  }]
+}
+{% endschema %}

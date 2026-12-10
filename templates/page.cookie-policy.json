@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "stone",
+        "heading": "Cookie Policy"
+      }
+    },
+    "content": {
+      "type": "dentra-longform",
+      "settings": {
+        "background": "warm",
+        "body": "<p><strong>Last updated:</strong> 4 September 2026</p><p>This policy explains how Lead & Paw uses cookies and similar technologies on our website.</p><h2>What Are Cookies?</h2><p>Cookies are small text files stored on your device when you visit a website. They help the website remember your preferences and understand how you use the site.</p><h2>Cookies We Use</h2><p><strong>Essential cookies:</strong> These are necessary for the website to function. They enable features like your shopping cart and checkout. You cannot opt out of these cookies.</p><p><strong>Analytics cookies:</strong> We use Google Analytics to understand how visitors use our website — which pages are visited, how long people spend on the site, and where visitors come from. This data is anonymised and helps us improve the website. You can opt out of analytics cookies.</p><p><strong>Marketing cookies:</strong> If enabled, these cookies help us measure the effectiveness of our advertising. This may include cookies from Meta (Facebook/Instagram) and TikTok. These cookies are only set with your consent.</p><h2>How to Manage Cookies</h2><p>You can control cookies through your browser settings. Most browsers allow you to block or delete cookies. However, blocking essential cookies may prevent the website from functioning correctly.</p><p>You can also opt out of specific analytics and marketing cookies:</p><p>Google Analytics: tools.google.com/dlpage/gaoptout</p><p>To opt out of personalised advertising generally, visit youronlinechoices.com.</p><h2>Changes to This Policy</h2><p>We may update this cookie policy from time to time. Changes will be posted on this page.</p><h2>Contact</h2><p>For questions about our use of cookies, contact us at hello@leadandpaw.com.</p>"
+      }
+    }
+  },
+  "order": ["hero", "content"]
+}

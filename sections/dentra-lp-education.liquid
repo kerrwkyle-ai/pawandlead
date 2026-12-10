@@ -1,0 +1,140 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-lp-edu {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-edu { padding: 96px 24px; }
+  }
+  .dentra-lp-edu__inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .dentra-lp-edu__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-lp-edu__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-edu__title { font-size: 36px; }
+  }
+  .dentra-lp-edu__intro {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--dentra-deep);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .dentra-lp-edu__step {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-lp-edu__step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-edu__step {
+      grid-template-columns: 64px 1fr;
+      gap: 32px;
+    }
+  }
+  .dentra-lp-edu__number {
+    font-family: var(--dentra-display);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--dentra-sage);
+    opacity: 0.4;
+  }
+  .dentra-lp-edu__step-title {
+    font-family: var(--dentra-display);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--dentra-navy);
+    margin-bottom: 12px;
+  }
+  .dentra-lp-edu__step-body {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--dentra-deep);
+  }
+  .dentra-lp-edu__step-body p {
+    margin-bottom: 12px;
+  }
+  .dentra-lp-edu__step-body p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+
+<section class="dentra-lp-edu" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-lp-edu__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-lp-edu__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-lp-edu__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.intro != blank %}
+      <p class="dentra-lp-edu__intro">{{ section.settings.intro }}</p>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      <div class="dentra-lp-edu__step" {{ block.shopify_attributes }}>
+        <div class="dentra-lp-edu__number">{{ forloop.index }}</div>
+        <div>
+          <h3 class="dentra-lp-edu__step-title">{{ block.settings.heading }}</h3>
+          <div class="dentra-lp-edu__step-body">{{ block.settings.body }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Education",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "intro", "label": "Intro paragraph" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Belief Step",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "body", "label": "Body" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "LP Education" }]
+}
+{% endschema %}

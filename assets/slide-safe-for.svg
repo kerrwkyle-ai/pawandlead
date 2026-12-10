@@ -1,0 +1,24 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+  <rect width="800" height="1000" fill="#EAF0EC"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#1A2540">Safe For Your Pets</text>
+  <rect x="200" y="180" width="160" height="160" rx="80" fill="#FDFAF6"/>
+  <text x="280" y="280" text-anchor="middle" font-size="72">🐕</text>
+  <rect x="440" y="180" width="160" height="160" rx="80" fill="#FDFAF6"/>
+  <text x="520" y="280" text-anchor="middle" font-size="72">🐈</text>
+  <text x="400" y="420" text-anchor="middle" font-size="28" font-weight="700" fill="#1A2540">Dogs &amp; Cats · 12+ Weeks</text>
+  <rect x="150" y="480" width="500" height="1" fill="#E0DBD4"/>
+  <circle cx="200" cy="560" r="22" fill="#7A9E7E"/>
+  <text x="200" y="568" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="236" y="568" font-size="24" font-weight="600" fill="#1A2540">No harmful chemicals</text>
+  <circle cx="200" cy="640" r="22" fill="#7A9E7E"/>
+  <text x="200" y="648" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="236" y="648" font-size="24" font-weight="600" fill="#1A2540">No parabens</text>
+  <circle cx="200" cy="720" r="22" fill="#7A9E7E"/>
+  <text x="200" y="728" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="236" y="728" font-size="24" font-weight="600" fill="#1A2540">No alcohol</text>
+  <circle cx="200" cy="800" r="22" fill="#7A9E7E"/>
+  <text x="200" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="236" y="808" font-size="24" font-weight="600" fill="#1A2540">Gentle enough for daily use</text>
+  <text x="400" y="910" text-anchor="middle" font-size="16" font-weight="500" fill="#8A8E96">If your pet has a specific health condition,</text>
+  <text x="400" y="935" text-anchor="middle" font-size="16" font-weight="500" fill="#8A8E96">consult your vet before use.</text>
+</svg>

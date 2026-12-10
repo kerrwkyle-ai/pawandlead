@@ -1,0 +1,107 @@
+{%- comment -%}
+  FAQ SECTION — sourced from real objections in the research doc.
+  Used twice: short version after offer, full version at page bottom.
+  Each Q comes from the objection bank, not generic guesses.
+{%- endcomment -%}
+
+<section class="dentra-lp-faq color-{{ section.settings.color_scheme }}" id="{{ section.settings.anchor_id }}">
+  <div class="dentra-lp-container dentra-lp-container--narrow">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dentra-lp-faq__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="dentra-lp-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="dentra-lp-faq__item" {{ block.shopify_attributes }}>
+          <summary class="dentra-lp-faq__question">
+            <span>{{ block.settings.question }}</span>
+            <svg class="dentra-lp-faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </summary>
+          <div class="dentra-lp-faq__answer">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP FAQ",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "faq",
+      "info": "For anchor links — use 'faq-short' for the first FAQ, 'faq' for the full one."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Will my dog tolerate the spray?",
+            "answer": "<p>Dogs that fight a toothbrush often accept a quick spray because there's no physical intrusion — no bristles against gums, no holding the mouth open. It's a brief mist, not a squirt gun. Start with one spray on one side and reward with a treat. Most dogs accept the routine within 3–5 days.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How quickly will I see results?",
+            "answer": "<p>Many owners report fresher breath within the first week. Visible changes at the gum line — less redness, early plaque loosening — typically take 2–4 weeks of consistent daily use. If you don't notice any improvement after 30 days, contact us for a full refund.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can this remove existing tartar?",
+            "answer": "<p>We need to be straightforward: no spray, water additive, or home care product can remove hardened tartar. Only professional veterinary scaling can do that. What Lead & Paw does is help disrupt the daily biofilm formation that leads to <em>new</em> tartar — slowing accumulation between professional cleanings and supporting ongoing oral hygiene.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe? What's in it?",
+            "answer": "<p>Dentra contains no fluoride (toxic to dogs in quantity), no xylitol (toxic to dogs), and no alcohol (irritates gums). Full ingredient list is available below. If your dog has a specific health condition or is on medication, consult your vet before starting any new oral care product.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

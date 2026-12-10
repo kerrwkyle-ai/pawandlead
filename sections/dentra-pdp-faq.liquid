@@ -1,0 +1,125 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-faq {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-faq { padding: 96px 24px; }
+  }
+  .dentra-pdp-faq__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-faq__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-faq__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-faq__title { font-size: 36px; }
+  }
+  .dentra-pdp-faq details {
+    border-bottom: 1px solid var(--dentra-border);
+    padding: 20px 0;
+  }
+  .dentra-pdp-faq details:first-of-type {
+    border-top: 1px solid var(--dentra-border);
+  }
+  .dentra-pdp-faq summary {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .dentra-pdp-faq summary::-webkit-details-marker { display: none; }
+  .dentra-pdp-faq summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dentra-sage);
+    flex-shrink: 0;
+  }
+  .dentra-pdp-faq details[open] summary::after { content: '−'; }
+  .dentra-pdp-faq details p {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 12px 0 0;
+    padding-right: 36px;
+  }
+</style>
+
+<section class="dentra-pdp-faq" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-faq__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-faq__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-faq__title">{{ section.settings.title }}</h2>
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}</summary>
+        <p>{{ block.settings.answer }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Frequently Asked Questions" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP FAQ",
+    "blocks": [
+      { "type": "faq", "settings": { "question": "Is this safe for puppies?", "answer": "We recommend using the spray on dogs aged 6 months and older. For younger puppies, consult your vet first." } },
+      { "type": "faq", "settings": { "question": "How is this different from dental chews?", "answer": "Dental chews work by scraping the tooth surface as your dog chews. Our spray delivers active ingredients directly to the gum line — the tight spaces where biofilm forms and where chews can't reach. They can be used together as part of a complete dental care routine." } },
+      { "type": "faq", "settings": { "question": "How long does one bottle last?", "answer": "One 60ml bottle typically lasts 4–6 weeks with daily use, depending on the size of your dog." } },
+      { "type": "faq", "settings": { "question": "Will my dog accept the spray?", "answer": "Most dogs accept the spray far more easily than a toothbrush. It takes seconds and doesn't require opening their mouth wide. Most owners report their dog is comfortable with it within the first few days." } },
+      { "type": "faq", "settings": { "question": "Can I use this alongside other dental products?", "answer": "Yes. The spray works well as part of a broader dental care routine alongside chews, brushing, or water additives. It addresses the gum line specifically — the area most other products miss." } },
+      { "type": "faq", "settings": { "question": "What if it doesn't work for my dog?", "answer": "We offer a 30-day money-back guarantee. If you're not happy for any reason, contact us within 30 days for a full refund. No questions asked." } },
+      { "type": "faq", "settings": { "question": "How long until I see results?", "answer": "Most owners notice fresher breath within the first 1–2 weeks. Visible improvements to teeth and gum appearance typically develop over 4–8 weeks of consistent daily use. Individual results vary." } },
+      { "type": "faq", "settings": { "question": "What are the ingredients?", "answer": "The active ingredient is chlorhexidine, widely used in veterinary dentistry as an antimicrobial agent. The formula also includes aloe vera extract for comfort and purified water as the carrier. No artificial colours or flavours." } }
+    ]
+  }]
+}
+{% endschema %}

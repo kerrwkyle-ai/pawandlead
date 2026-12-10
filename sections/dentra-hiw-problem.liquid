@@ -1,0 +1,128 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-problem {
+    background-color: var(--dentra-warm-white);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-problem {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-problem__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-hiw-problem__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-problem__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 32px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-problem__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-problem__body p {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-bottom: 24px;
+  }
+  .dentra-hiw-problem__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-hiw-problem__callout {
+    border-left: 3px solid var(--dentra-sage);
+    padding: 20px 24px;
+    margin: 32px 0;
+    background-color: var(--dentra-sage-light);
+    border-radius: 0 4px 4px 0;
+  }
+  .dentra-hiw-problem__callout p {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+    font-style: italic;
+  }
+</style>
+
+<section class="dentra-hiw-problem">
+  <div class="dentra-hiw-problem__inner">
+    <div class="dentra-hiw-problem__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-problem__title">{{ section.settings.title }}</h2>
+    <div class="dentra-hiw-problem__body">
+      {{ section.settings.body }}
+    </div>
+    {% if section.settings.callout != blank %}
+      <div class="dentra-hiw-problem__callout">
+        <p>{{ section.settings.callout }}</p>
+      </div>
+    {% endif %}
+    {% if section.settings.body_after != blank %}
+      <div class="dentra-hiw-problem__body">
+        {{ section.settings.body_after }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW Problem",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Hidden Problem"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Your Dog's Mouth Is Hiding Something"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body text",
+      "default": "<p>Here's what most pet parents don't realise: dental problems are the most common health issue vets see in dogs. Studies suggest that the majority of dogs over the age of three show some signs of dental disease.</p><p>But the problem isn't what you'd expect. It's not about the teeth themselves — it's about what's building up along the gum line, out of sight.</p><p>It's called biofilm. A sticky, invisible layer of bacteria that forms on your dog's teeth every single day. Left alone, biofilm hardens into tarite — the yellow-brown buildup you can eventually see. And once tartar sets in, it can only be removed by a vet under general anaesthetic.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "callout",
+      "label": "Callout text",
+      "default": "Biofilm is the starting point. It's where dental problems begin — and it's the thing most dental products never actually reach."
+    },
+    {
+      "type": "richtext",
+      "id": "body_after",
+      "label": "Body text (after callout)",
+      "default": "<p>The challenge is that biofilm doesn't form on the surface of the tooth where it's easy to reach. It forms at the gum line and just below it — in the tight spaces where a chew or a toothbrush bristle can't get to.</p><p>That's why your dog's breath might smell fine one month and off the next. The problem is building quietly, in a place you can't see.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW Problem"
+    }
+  ]
+}
+{% endschema %}

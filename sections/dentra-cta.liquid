@@ -1,0 +1,75 @@
+{%- comment -%}
+  Dentra CTA Block
+  Full-width closing section. Navy or sage background with centred copy and button.
+{%- endcomment -%}
+
+{%- assign bg_class = 'dentra-section--navy' -%}
+{%- if section.settings.background == 'sage' -%}{%- assign bg_class = 'dentra-section--sage' -%}{%- endif -%}
+{%- if section.settings.background == 'warm' -%}{%- assign bg_class = 'dentra-section--warm' -%}{%- endif -%}
+
+<section class="dentra-section {{ bg_class }}">
+  <div class="dentra-container--text dentra-text-center">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dentra-h1" style="margin-bottom: var(--dentra-space-16);">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="dentra-body-l" style="margin-bottom: var(--dentra-space-32); {% if section.settings.background == 'navy' %}color: rgba(253,250,246,0.7);{% endif %}">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      {%- if section.settings.background == 'navy' -%}
+        <a href="{{ section.settings.cta_link }}" class="dentra-btn dentra-btn--full-mobile" style="background: var(--dentra-warm-white); color: var(--dentra-navy);">{{ section.settings.cta_label }}</a>
+      {%- else -%}
+        <a href="{{ section.settings.cta_link }}" class="dentra-btn dentra-btn--primary dentra-btn--full-mobile">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA Block",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "navy", "label": "Navy" },
+        { "value": "sage", "label": "Sage Light" },
+        { "value": "warm", "label": "Warm White" }
+      ],
+      "default": "navy"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start Protecting Your Dog's Teeth Today"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub-heading",
+      "default": "60ml Dental Spray · Free UK Delivery · 90-Day Money-Back Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Add to Cart — £14.99"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Block"
+    }
+  ]
+}
+{% endschema %}

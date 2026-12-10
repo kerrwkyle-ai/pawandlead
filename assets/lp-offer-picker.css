@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Lead & Paw — Offer Picker
+   Transforms Dawn's variant picker into pricing tier cards
+   Consumes dentra-foundation.css tokens — never hard-codes values
+   ========================================================================== */
+
+/* --- Hide Dawn's default variant picker when offer picker is active --- */
+.lp-offer-picker ~ .product-form__input,
+.lp-offer-picker + .product-form__input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+}
+
+/* --- Offer Picker Container --- */
+.lp-offer-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-12);
+  margin: var(--dentra-space-24) 0 var(--dentra-space-16);
+}
+
+.lp-offer-picker__label {
+  font-family: var(--dentra-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dentra-text-secondary);
+  margin-bottom: var(--dentra-space-4);
+}
+
+/* --- Individual Tier Card --- */
+.lp-offer-tier {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--dentra-space-12) var(--dentra-space-16);
+  padding: var(--dentra-space-16) var(--dentra-space-24);
+  border: 2px solid var(--dentra-border);
+  background: var(--dentra-warm-white);
+  cursor: pointer;
+  transition: border-color var(--dentra-transition-base),
+              background-color var(--dentra-transition-base),
+              box-shadow var(--dentra-transition-base);
+}
+
+.lp-offer-tier:hover {
+  border-color: var(--dentra-navy-light);
+}
+
+/* Selected state */
+.lp-offer-tier--selected {
+  border-color: var(--dentra-navy);
+  background: #F7F5F1;
+  box-shadow: 0 0 0 1px var(--dentra-navy);
+}
+
+/* --- Radio indicator --- */
+.lp-offer-tier__radio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--dentra-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--dentra-transition-base);
+}
+
+.lp-offer-tier--selected .lp-offer-tier__radio {
+  border-color: var(--dentra-navy);
+}
+
+.lp-offer-tier__radio-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--dentra-transition-base);
+}
+
+.lp-offer-tier--selected .lp-offer-tier__radio-dot {
+  background: var(--dentra-navy);
+}
+
+/* --- Tier content (middle column) --- */
+.lp-offer-tier__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lp-offer-tier__name {
+  font-family: var(--dentra-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--dentra-text);
+  line-height: 1.3;
+}
+
+.lp-offer-tier__per-unit {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-secondary);
+  line-height: 1.3;
+}
+
+/* --- Price (right column) --- */
+.lp-offer-tier__price-col {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.lp-offer-tier__price {
+  font-family: var(--dentra-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--dentra-text);
+  line-height: 1.2;
+}
+
+.lp-offer-tier__savings {
+  font-family: var(--dentra-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dentra-sage-dark);
+  line-height: 1.3;
+}
+
+.lp-offer-tier__compare {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-muted);
+  text-decoration: line-through;
+  line-height: 1.3;
+}
+
+/* --- Badge (Most Popular / Best Value) --- */
+.lp-offer-tier__badge {
+  position: absolute;
+  top: -11px;
+  left: var(--dentra-space-24);
+  padding: 2px var(--dentra-space-12);
+  font-family: var(--dentra-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dentra-warm-white);
+  background: var(--dentra-sage-dark);
+  line-height: 1.6;
+}
+
+/* --- Guarantee line below picker --- */
+.lp-offer-guarantee {
+  display: flex;
+  align-items: center;
+  gap: var(--dentra-space-8);
+  padding: var(--dentra-space-12) 0 0;
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-secondary);
+  line-height: 1.4;
+}
+
+.lp-offer-guarantee__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Trust strip below buy buttons --- */
+.lp-offer-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dentra-space-16) var(--dentra-space-24);
+  padding: var(--dentra-space-16) 0 0;
+  border-top: 1px solid var(--dentra-border);
+  margin-top: var(--dentra-space-16);
+}
+
+.lp-offer-trust__item {
+  display: flex;
+  align-items: center;
+  gap: var(--dentra-space-8);
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-secondary);
+  white-space: nowrap;
+}
+
+.lp-offer-trust__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--dentra-sage-dark);
+}
+
+/* --- Mobile adjustments --- */
+@media (max-width: 749px) {
+  .lp-offer-tier {
+    padding: var(--dentra-space-12) var(--dentra-space-16);
+    gap: var(--dentra-space-8) var(--dentra-space-12);
+  }
+
+  .lp-offer-tier__price {
+    font-size: 1.125rem;
+  }
+
+  .lp-offer-tier__badge {
+    left: var(--dentra-space-16);
+  }
+
+  .lp-offer-trust {
+    gap: var(--dentra-space-12) var(--dentra-space-16);
+  }
+}
+
+/* ==========================================================================
+   Cart Cross-sell (cart drawer)
+   ========================================================================== */
+.lp-crosssell {
+  padding: var(--dentra-space-16) 0;
+  border-bottom: 1px solid var(--dentra-border);
+  margin-bottom: var(--dentra-space-16);
+}
+
+.lp-crosssell__head {
+  margin-bottom: var(--dentra-space-12);
+}
+
+.lp-crosssell__eyebrow {
+  font-family: var(--dentra-ui);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--dentra-text);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+.lp-crosssell__sub {
+  font-family: var(--dentra-body);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-secondary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.lp-crosssell__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-8);
+}
+
+.lp-crosssell__item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: var(--dentra-space-12);
+  padding: var(--dentra-space-8);
+  border: 1px solid var(--dentra-border);
+  background: var(--dentra-warm-white);
+}
+
+.lp-crosssell__img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: #F7F5F1;
+}
+
+.lp-crosssell__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-crosssell__title {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--dentra-text);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+.lp-crosssell__prices {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--dentra-space-8);
+  line-height: 1.2;
+}
+
+.lp-crosssell__bundle {
+  font-family: var(--dentra-display);
+  font-size: 1.125rem;
+  color: var(--dentra-text);
+}
+
+.lp-crosssell__reg {
+  font-family: var(--dentra-body);
+  font-size: 0.875rem;
+  color: var(--dentra-text-muted);
+  text-decoration: line-through;
+}
+
+.lp-crosssell__add {
+  font-family: var(--dentra-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: var(--dentra-space-8) var(--dentra-space-16);
+  background: var(--dentra-navy);
+  color: var(--dentra-warm-white);
+  border: 1px solid var(--dentra-navy);
+  cursor: pointer;
+  min-width: 64px;
+  transition: background var(--dentra-transition-base);
+}
+
+.lp-crosssell__add:hover {
+  background: var(--dentra-navy-light);
+}
+
+.lp-crosssell__add[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}

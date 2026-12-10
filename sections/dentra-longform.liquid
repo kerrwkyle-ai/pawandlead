@@ -1,0 +1,95 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-longform {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-longform { padding: 96px 24px; }
+  }
+  .dentra-longform__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-longform__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-longform__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-longform__title { font-size: 36px; }
+  }
+  .dentra-longform__body {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--dentra-deep);
+  }
+  .dentra-longform__body p {
+    margin-bottom: 20px;
+  }
+  .dentra-longform__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-longform__body h3 {
+    font-family: var(--dentra-display);
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+  .dentra-longform__body ul,
+  .dentra-longform__body ol {
+    padding-left: 24px;
+    margin-bottom: 20px;
+  }
+  .dentra-longform__body li {
+    margin-bottom: 8px;
+  }
+  .dentra-longform__body strong {
+    color: var(--dentra-navy);
+  }
+</style>
+
+<section class="dentra-longform" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-longform__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-longform__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-longform__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    <div class="dentra-longform__body">{{ section.settings.body }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Long-Form Content",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Your content here.</p>" }
+  ],
+  "presets": [{ "name": "Long-Form Content" }]
+}
+{% endschema %}

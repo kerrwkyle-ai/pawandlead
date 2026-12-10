@@ -1,0 +1,115 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-collapsible {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-collapsible { padding: 96px 24px; }
+  }
+  .dentra-collapsible__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-collapsible__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-collapsible__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-collapsible__title { font-size: 36px; }
+  }
+  .dentra-collapsible details {
+    border-bottom: 1px solid var(--dentra-border);
+    padding: 20px 0;
+  }
+  .dentra-collapsible details:first-of-type {
+    border-top: 1px solid var(--dentra-border);
+  }
+  .dentra-collapsible summary {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .dentra-collapsible summary::-webkit-details-marker { display: none; }
+  .dentra-collapsible summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dentra-sage);
+    flex-shrink: 0;
+  }
+  .dentra-collapsible details[open] summary::after { content: '−'; }
+  .dentra-collapsible details .dentra-collapsible__answer {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 12px 0 0;
+    padding-right: 36px;
+  }
+</style>
+
+<section class="dentra-collapsible" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-collapsible__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-collapsible__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-collapsible__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.heading }}</summary>
+        <div class="dentra-collapsible__answer">{{ block.settings.content }}</div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collapsible Content",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Collapsible item",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "content", "label": "Content" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collapsible Content" }]
+}
+{% endschema %}

@@ -1,0 +1,146 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-lp-compare {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-compare { padding: 96px 24px; }
+  }
+  .dentra-lp-compare__inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .dentra-lp-compare__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-lp-compare__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-compare__title { font-size: 36px; }
+  }
+  .dentra-lp-compare__table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dentra-lp-compare__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+  }
+  .dentra-lp-compare__table thead th {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dentra-navy);
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--dentra-navy);
+  }
+  .dentra-lp-compare__table thead th:last-child {
+    color: var(--dentra-sage-dark);
+  }
+  .dentra-lp-compare__table tbody td {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--dentra-deep);
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--dentra-border);
+    vertical-align: top;
+  }
+  .dentra-lp-compare__table tbody td:first-child {
+    font-weight: 600;
+    color: var(--dentra-navy);
+    white-space: nowrap;
+  }
+  .dentra-lp-compare__table tbody td:last-child {
+    color: var(--dentra-sage-dark);
+    font-weight: 500;
+  }
+  .dentra-lp-compare__check {
+    color: var(--dentra-sage);
+  }
+  .dentra-lp-compare__cross {
+    color: var(--dentra-border);
+  }
+</style>
+
+<section class="dentra-lp-compare" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-lp-compare__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-lp-compare__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-lp-compare__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="dentra-lp-compare__table-wrap">
+      <table class="dentra-lp-compare__table">
+        <thead>
+          <tr>
+            <th>{{ section.settings.col1_header }}</th>
+            <th>{{ section.settings.col2_header }}</th>
+            <th>{{ section.settings.col3_header }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in section.blocks %}
+            <tr {{ block.shopify_attributes }}>
+              <td>{{ block.settings.feature }}</td>
+              <td>{{ block.settings.typical }}</td>
+              <td>{{ block.settings.ours }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Comparison Table",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "col1_header", "label": "Column 1 header", "default": "Feature" },
+    { "type": "text", "id": "col2_header", "label": "Column 2 header", "default": "Typical Products" },
+    { "type": "text", "id": "col3_header", "label": "Column 3 header", "default": "Lead & Paw" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature" },
+        { "type": "text", "id": "typical", "label": "Typical products" },
+        { "type": "text", "id": "ours", "label": "Lead & Paw" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "LP Comparison Table" }]
+}
+{% endschema %}

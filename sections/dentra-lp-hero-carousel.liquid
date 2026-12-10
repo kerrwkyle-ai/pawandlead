@@ -1,0 +1,247 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-lp-hero {
+    background-color: var(--dentra-navy);
+    padding: 48px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-hero { padding: 72px 24px 80px; }
+  }
+  .dentra-lp-hero__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-hero__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+
+  /* Text side */
+  .dentra-lp-hero__text { order: 2; }
+  @media (min-width: 750px) {
+    .dentra-lp-hero__text { order: 1; }
+  }
+  .dentra-lp-hero__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage);
+    margin-bottom: 16px;
+  }
+  .dentra-lp-hero__title {
+    font-family: var(--dentra-display);
+    font-size: 34px;
+    line-height: 1.08;
+    font-weight: 400;
+    color: var(--dentra-warm-white);
+    margin-bottom: 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-hero__title { font-size: 46px; }
+  }
+  .dentra-lp-hero__subtitle {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(253, 250, 246, 0.8);
+    margin-bottom: 28px;
+  }
+  .dentra-lp-hero__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .dentra-lp-hero__note {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    color: rgba(253, 250, 246, 0.6);
+  }
+
+  /* Image side */
+  .dentra-lp-hero__media {
+    order: 1;
+    position: relative;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-hero__media { order: 2; }
+  }
+  .dentra-lp-hero__image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 4 / 5;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .dentra-lp-hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .dentra-lp-hero__slide.is-active { opacity: 1; }
+  .dentra-lp-hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dentra-lp-hero__slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(transparent, rgba(26, 37, 64, 0.8));
+  }
+  .dentra-lp-hero__slide-label {
+    font-family: var(--dentra-ui);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dentra-sage);
+    margin-bottom: 4px;
+  }
+  .dentra-lp-hero__slide-text {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    color: var(--dentra-warm-white);
+    line-height: 1.4;
+  }
+
+  /* Dots */
+  .dentra-lp-hero__dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .dentra-lp-hero__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(253, 250, 246, 0.3);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease;
+  }
+  .dentra-lp-hero__dot.is-active {
+    background: var(--dentra-sage);
+  }
+</style>
+
+<section class="dentra-lp-hero">
+  <div class="dentra-lp-hero__inner">
+    <div class="dentra-lp-hero__text">
+      {% if section.settings.eyebrow != blank %}
+        <div class="dentra-lp-hero__eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h1 class="dentra-lp-hero__title">{{ section.settings.title }}</h1>
+      {% if section.settings.subtitle != blank %}
+        <p class="dentra-lp-hero__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      <div class="dentra-lp-hero__cta-row">
+        {% render 'dentra-button', label: section.settings.button_label, url: section.settings.button_url, style: 'on-dark' %}
+        {% if section.settings.note != blank %}
+          <span class="dentra-lp-hero__note">{{ section.settings.note }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dentra-lp-hero__media">
+      <div class="dentra-lp-hero__image-wrapper" data-dentra-carousel>
+        {% for block in section.blocks %}
+          <div class="dentra-lp-hero__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.caption }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="800" height="1000">
+            {% endif %}
+            {% if block.settings.label != blank or block.settings.caption != blank %}
+              <div class="dentra-lp-hero__slide-caption">
+                {% if block.settings.label != blank %}
+                  <div class="dentra-lp-hero__slide-label">{{ block.settings.label }}</div>
+                {% endif %}
+                {% if block.settings.caption != blank %}
+                  <div class="dentra-lp-hero__slide-text">{{ block.settings.caption }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="dentra-lp-hero__dots">
+        {% for block in section.blocks %}
+          <button class="dentra-lp-hero__dot {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    var carousel = document.querySelector('[data-dentra-carousel]');
+    if (!carousel) return;
+    var slides = carousel.querySelectorAll('.dentra-lp-hero__slide');
+    var dots = carousel.parentElement.querySelectorAll('.dentra-lp-hero__dot');
+    var current = 0;
+    var total = slides.length;
+    if (total < 2) return;
+
+    function goTo(index) {
+      slides[current].classList.remove('is-active');
+      dots[current].classList.remove('is-active');
+      current = index;
+      slides[current].classList.add('is-active');
+      dots[current].classList.add('is-active');
+    }
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        goTo(parseInt(this.getAttribute('data-slide')));
+      });
+    });
+
+    setInterval(function() {
+      goTo((current + 1) % total);
+    }, 5000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "LP Hero Carousel",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Lead & Paw Dental Spray" },
+    { "type": "textarea", "id": "title", "label": "Headline", "default": "Healthier Teeth and Gums in 10 Seconds a Day — Without the Struggle" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Without wrestling with a toothbrush, without overpriced chews that can't reach the gum line, without water additives your dog won't drink." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now — From £17.99" },
+    { "type": "url", "id": "button_url", "label": "Button URL" },
+    { "type": "text", "id": "note", "label": "Note below button", "default": "Free UK delivery · 30-day guarantee" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Carousel Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Slide label" },
+        { "type": "text", "id": "caption", "label": "Slide caption" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "LP Hero Carousel" }]
+}
+{% endschema %}

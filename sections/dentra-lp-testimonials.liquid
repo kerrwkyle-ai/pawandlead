@@ -1,0 +1,113 @@
+{%- comment -%}
+  SOCIAL PROOF / TESTIMONIALS
+  STATUS: SHIPS HIDDEN — display:none until real verified reviews exist.
+  Each testimonial should be a transformation story, not generic praise.
+  Subjects should match avatar: dog owner, 30-45, dealing with breath/plaque guilt.
+{%- endcomment -%}
+
+{%- if section.settings.show_section -%}
+<section class="dentra-lp-testimonials color-{{ section.settings.color_scheme }}">
+  <div class="dentra-lp-container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dentra-lp-testimonials__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="dentra-lp-testimonials__grid">
+      {%- for block in section.blocks -%}
+        <div class="dentra-lp-testimonials__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="dentra-lp-testimonials__img-wrap">
+              {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.name, class: 'dentra-lp-testimonials__img' }}
+            </div>
+          {%- endif -%}
+          <div class="dentra-lp-testimonials__stars" aria-label="{{ block.settings.stars }} stars">
+            {%- for i in (1..5) -%}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if i <= block.settings.stars %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            {%- endfor -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="dentra-lp-testimonials__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          <blockquote class="dentra-lp-testimonials__quote">{{ block.settings.quote }}</blockquote>
+          <p class="dentra-lp-testimonials__name">{{ block.settings.name }}{% if block.settings.verified %} <span class="dentra-lp-testimonials__verified">Verified Buyer</span>{% endif %}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "LP Testimonials",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show this section",
+      "default": false,
+      "info": "Keep hidden until real verified reviews exist. No fabricated testimonials."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Results from Real Dog Owners"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Headline / transformation title",
+          "info": "Frame as a transformation: what changed, not generic praise."
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Testimonials"
+    }
+  ]
+}
+{% endschema %}

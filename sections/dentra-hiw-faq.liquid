@@ -1,0 +1,191 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-faq {
+    background-color: var(--dentra-stone);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-faq {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-faq__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-hiw-faq__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-hiw-faq__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-faq__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-faq details {
+    border-bottom: 1px solid var(--dentra-border);
+    padding: 20px 0;
+  }
+  .dentra-hiw-faq details:first-of-type {
+    border-top: 1px solid var(--dentra-border);
+  }
+  .dentra-hiw-faq summary {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .dentra-hiw-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .dentra-hiw-faq summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dentra-sage);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .dentra-hiw-faq details[open] summary::after {
+    content: '−';
+  }
+  .dentra-hiw-faq details p {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 12px 0 0;
+    padding-right: 36px;
+  }
+</style>
+
+<section class="dentra-hiw-faq">
+  <div class="dentra-hiw-faq__inner">
+    <div class="dentra-hiw-faq__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-faq__title">{{ section.settings.title }}</h2>
+
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}</summary>
+        <p>{{ block.settings.answer }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Questions"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW FAQ",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Is this safe for all dogs?",
+            "answer": "The spray is formulated for dogs of all breeds and sizes. If your dog has a known health condition or is on medication, check with your vet before starting any new dental product. Not suitable for puppies under 12 weeks."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does one bottle last?",
+            "answer": "One 60ml bottle typically lasts 4–6 weeks with daily use, depending on the size of your dog and how many sprays you use per session."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "My dog won't let me brush their teeth. Will they accept this?",
+            "answer": "Most dogs accept the spray far more easily than a toothbrush. It takes seconds, doesn't require opening their mouth wide, and the taste is generally well tolerated. If your dog is nervous, start with one spray and build up gradually."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use this alongside dental chews?",
+            "answer": "Yes. The spray complements other dental products rather than replacing them. Chews work on the tooth surface; the spray targets the gum line. They address different parts of the problem."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Will this remove existing tartar?",
+            "answer": "No. Once tartar has hardened onto the teeth, it can only be removed by a vet under general anaesthetic. The spray is designed to support daily dental hygiene and may help slow the formation of new buildup when used consistently — but it's not a substitute for professional cleaning."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly will I see results?",
+            "answer": "Most pet parents notice fresher breath within the first 1–2 weeks. Visible changes to teeth may take longer with consistent daily use. Every dog is different — the key is daily consistency rather than expecting overnight results."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What's your return policy?",
+            "answer": "We offer a 30-day money-back guarantee. If you're not happy with the spray for any reason, contact us within 30 days of delivery for a full refund. No questions asked."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

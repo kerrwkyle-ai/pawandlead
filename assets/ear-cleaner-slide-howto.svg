@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+  <rect width="800" height="1000" fill="#1A2540"/>
+  <text x="400" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#FDFAF6">How to Use</text>
+  <text x="400" y="155" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.5)">30 seconds, once a week</text>
+  <circle cx="400" cy="280" r="55" fill="none" stroke="#7A9E7E" stroke-width="2"/>
+  <text x="400" y="292" text-anchor="middle" font-size="28" font-weight="700" fill="#FDFAF6" font-family="Georgia, serif">1</text>
+  <text x="400" y="375" text-anchor="middle" font-size="24" font-weight="700" fill="#FDFAF6">Apply &amp; Massage</text>
+  <text x="400" y="408" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">Squeeze drops into the ear canal.</text>
+  <text x="400" y="432" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">Massage the base for 30 seconds</text>
+  <circle cx="400" cy="535" r="55" fill="none" stroke="#7A9E7E" stroke-width="2"/>
+  <text x="400" y="547" text-anchor="middle" font-size="28" font-weight="700" fill="#FDFAF6" font-family="Georgia, serif">2</text>
+  <text x="400" y="630" text-anchor="middle" font-size="24" font-weight="700" fill="#FDFAF6">Let Them Shake</text>
+  <text x="400" y="663" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">Loosened debris comes up</text>
+  <text x="400" y="687" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">and out naturally</text>
+  <circle cx="400" cy="780" r="55" fill="none" stroke="#7A9E7E" stroke-width="2"/>
+  <text x="400" y="792" text-anchor="middle" font-size="28" font-weight="700" fill="#FDFAF6" font-family="Georgia, serif">3</text>
+  <text x="400" y="870" text-anchor="middle" font-size="24" font-weight="700" fill="#FDFAF6">Wipe &amp; Repeat</text>
+  <text x="400" y="903" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">Wipe outer ear with a soft cloth.</text>
+  <text x="400" y="927" text-anchor="middle" font-size="18" font-weight="500" fill="rgba(253,250,246,0.7)">Use 1-2 times per week</text>
+</svg>

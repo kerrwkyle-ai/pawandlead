@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Dentra Landing Page CSS
+   EXTENDS dentra-foundation.css — consumes tokens and shells, never redefines.
+   Mobile-first. Only LP-specific components live here.
+   ========================================================================== */
+
+/* --- HERO LAYOUT --- */
+.dentra-lp-hero {
+  padding: var(--dentra-space-32) 0;
+}
+.dentra-lp-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-32);
+  max-width: var(--dentra-container-max);
+  margin: 0 auto;
+  padding: 0 var(--dentra-container-px);
+}
+.dentra-lp-hero__media { width: 100%; }
+.dentra-lp-hero__headline {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--dentra-text);
+  margin: var(--dentra-space-8) 0 var(--dentra-space-16);
+}
+.dentra-lp-hero__subheadline {
+  font-family: var(--dentra-body);
+  font-size: 1.0625rem;
+  color: var(--dentra-text-body);
+  line-height: 1.5;
+  margin-bottom: var(--dentra-space-24);
+}
+.dentra-lp-hero__bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--dentra-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-12);
+}
+.dentra-lp-hero__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dentra-space-8);
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--dentra-text-body);
+}
+.dentra-lp-hero__bullet-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--dentra-sage);
+  margin-top: 2px;
+}
+.dentra-lp-hero__trust {
+  margin-top: var(--dentra-space-16);
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-secondary);
+}
+@media (min-width: 750px) {
+  .dentra-lp-hero__inner { flex-direction: row; align-items: center; }
+  .dentra-lp-hero__media { width: 50%; flex-shrink: 0; }
+  .dentra-lp-hero__copy { width: 50%; padding-left: var(--dentra-space-40); }
+  .dentra-lp-hero__headline { font-size: 2.5rem; }
+}
+
+/* --- CAROUSEL --- */
+.dentra-lp-carousel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--dentra-stone);
+}
+.dentra-lp-carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.dentra-lp-carousel__slide.is-active { opacity: 1; position: relative; }
+.dentra-lp-carousel__img { width: 100%; height: 100%; object-fit: contain; }
+.dentra-lp-carousel__placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dentra-stone);
+  border: 1px dashed var(--dentra-border);
+}
+.dentra-lp-carousel__placeholder-label {
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-muted);
+  text-align: center;
+  padding: var(--dentra-space-16);
+}
+.dentra-lp-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--dentra-space-8);
+  padding: var(--dentra-space-12) 0;
+}
+.dentra-lp-carousel__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--dentra-text-muted);
+  background: transparent;
+  cursor: pointer; padding: 0;
+  transition: background var(--dentra-transition-base);
+}
+.dentra-lp-carousel__dot.is-active {
+  background: var(--dentra-navy);
+  border-color: var(--dentra-navy);
+}
+
+/* --- OFFER TIERS --- */
+.dentra-lp-offer {
+  padding: var(--dentra-section-py-mobile) 0;
+}
+@media (min-width: 750px) {
+  .dentra-lp-offer { padding: var(--dentra-section-py) 0; }
+}
+.dentra-lp-offer__heading {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  text-align: center;
+  font-size: 1.625rem;
+  margin-bottom: var(--dentra-space-32);
+}
+@media (min-width: 750px) {
+  .dentra-lp-offer__heading { font-size: 2.375rem; }
+}
+.dentra-lp-offer__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-16);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--dentra-container-px);
+}
+.dentra-lp-offer__tier {
+  border: 1px solid var(--dentra-border);
+  padding: var(--dentra-space-24);
+  text-align: center;
+  position: relative;
+  background: var(--dentra-warm-white);
+}
+.dentra-lp-offer__tier--popular {
+  border-color: var(--dentra-sage);
+  border-width: 2px;
+}
+.dentra-lp-offer__badge {
+  position: absolute;
+  top: -0.75rem; left: 50%;
+  transform: translateX(-50%);
+  background: var(--dentra-sage);
+  color: #fff;
+  font-family: var(--dentra-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+}
+.dentra-lp-offer__tier-title {
+  font-family: var(--dentra-ui);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--dentra-space-8);
+  color: var(--dentra-text);
+}
+.dentra-lp-offer__price-main {
+  font-family: var(--dentra-display);
+  font-size: 2rem;
+  font-weight: 400;
+  display: block;
+  color: var(--dentra-text);
+}
+.dentra-lp-offer__price-per {
+  font-family: var(--dentra-ui);
+  font-size: 0.875rem;
+  color: var(--dentra-text-secondary);
+  display: block;
+  margin-top: var(--dentra-space-4);
+}
+.dentra-lp-offer__savings {
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-sage-dark);
+  font-weight: 500;
+  margin: var(--dentra-space-8) 0;
+}
+.dentra-lp-offer__tier-subtitle {
+  font-family: var(--dentra-body);
+  font-size: 0.875rem;
+  color: var(--dentra-text-secondary);
+  margin-bottom: var(--dentra-space-16);
+}
+.dentra-lp-offer__guarantee {
+  text-align: center;
+  max-width: 600px;
+  margin: var(--dentra-space-40) auto 0;
+  padding-top: var(--dentra-space-32);
+  border-top: 1px solid var(--dentra-border);
+}
+.dentra-lp-offer__guarantee-title {
+  font-family: var(--dentra-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  margin-bottom: var(--dentra-space-8);
+  color: var(--dentra-text);
+}
+.dentra-lp-offer__guarantee-text {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-body);
+  line-height: 1.6;
+}
+@media (min-width: 750px) {
+  .dentra-lp-offer__tiers { flex-direction: row; }
+  .dentra-lp-offer__tier { flex: 1; }
+}
+
+/* --- FAQ (LP-specific styling — extends foundation) --- */
+.dentra-lp-faq {
+  padding: var(--dentra-section-py-mobile) 0;
+}
+@media (min-width: 750px) {
+  .dentra-lp-faq { padding: var(--dentra-section-py) 0; }
+}
+.dentra-lp-faq__heading {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  text-align: center;
+  font-size: 1.625rem;
+  margin-bottom: var(--dentra-space-32);
+  color: var(--dentra-text);
+}
+@media (min-width: 750px) {
+  .dentra-lp-faq__heading { font-size: 2.375rem; }
+}
+.dentra-lp-faq__item { border-bottom: 1px solid var(--dentra-border); }
+.dentra-lp-faq__question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--dentra-space-24) 0;
+  cursor: pointer;
+  font-family: var(--dentra-ui);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--dentra-text);
+  list-style: none;
+}
+.dentra-lp-faq__question::-webkit-details-marker { display: none; }
+.dentra-lp-faq__icon {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  transition: transform var(--dentra-transition-base);
+}
+.dentra-lp-faq__item[open] .dentra-lp-faq__icon { transform: rotate(45deg); }
+.dentra-lp-faq__answer {
+  padding: 0 0 var(--dentra-space-24);
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-body);
+  line-height: 1.6;
+  max-width: var(--dentra-container-text);
+}
+
+/* --- TESTIMONIALS --- */
+.dentra-lp-testimonials { padding: var(--dentra-section-py-mobile) 0; }
+@media (min-width: 750px) { .dentra-lp-testimonials { padding: var(--dentra-section-py) 0; } }
+.dentra-lp-testimonials__heading {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  text-align: center;
+  font-size: 1.625rem;
+  margin-bottom: var(--dentra-space-32);
+  color: var(--dentra-text);
+}
+.dentra-lp-testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dentra-space-24);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--dentra-container-px);
+}
+.dentra-lp-testimonials__card {
+  border: 1px solid var(--dentra-border);
+  padding: var(--dentra-space-24);
+  background: var(--dentra-warm-white);
+}
+.dentra-lp-testimonials__stars { margin-bottom: var(--dentra-space-8); color: #D4A843; }
+.dentra-lp-testimonials__title {
+  font-family: var(--dentra-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--dentra-space-8);
+  color: var(--dentra-text);
+}
+.dentra-lp-testimonials__quote {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-body);
+  line-height: 1.6;
+  margin: 0 0 var(--dentra-space-12);
+  font-style: normal;
+}
+.dentra-lp-testimonials__name {
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--dentra-text);
+}
+.dentra-lp-testimonials__verified {
+  color: var(--dentra-sage);
+  font-weight: 400;
+}
+@media (min-width: 750px) {
+  .dentra-lp-testimonials__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* --- EDUCATION BLOCKS --- */
+.dentra-lp-edu { padding: var(--dentra-section-py-mobile) 0; }
+@media (min-width: 750px) { .dentra-lp-edu { padding: var(--dentra-section-py) 0; } }
+.dentra-lp-edu__heading {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--dentra-text);
+  margin: var(--dentra-space-8) 0 var(--dentra-space-24);
+}
+@media (min-width: 750px) { .dentra-lp-edu__heading { font-size: 2rem; } }
+.dentra-lp-edu__body {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--dentra-text-body);
+}
+.dentra-lp-edu__body p { margin-bottom: var(--dentra-space-16); }
+.dentra-lp-edu__body p:last-child { margin-bottom: 0; }
+.dentra-lp-edu__note {
+  text-align: center;
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-muted);
+  margin-top: var(--dentra-space-24);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Split layout (image + text) */
+.dentra-lp-edu__split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-32);
+  align-items: center;
+}
+.dentra-lp-edu__split-media { width: 100%; }
+.dentra-lp-edu__img { width: 100%; height: auto; }
+@media (min-width: 750px) {
+  .dentra-lp-edu__split { flex-direction: row; }
+  .dentra-lp-edu__split-media, .dentra-lp-edu__split-copy { width: 50%; }
+  .dentra-lp-edu__split--reverse { flex-direction: row-reverse; }
+}
+
+/* Inline proof quotes between education blocks */
+.dentra-lp-edu__proof {
+  padding: var(--dentra-space-32) 0;
+  text-align: center;
+}
+.dentra-lp-edu__proof-quote {
+  font-family: var(--dentra-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--dentra-text);
+}
+.dentra-lp-edu__proof-name {
+  font-family: var(--dentra-ui);
+  font-size: 0.8125rem;
+  color: var(--dentra-text-muted);
+  margin-top: var(--dentra-space-8);
+}
+
+/* --- COMPARISON TABLE --- */
+.dentra-lp-compare { overflow-x: auto; margin-top: var(--dentra-space-24); }
+.dentra-lp-compare__table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-family: var(--dentra-ui);
+  font-size: 0.875rem;
+}
+.dentra-lp-compare__table th, .dentra-lp-compare__table td {
+  padding: var(--dentra-space-12) var(--dentra-space-16);
+  text-align: center;
+  border-bottom: 1px solid var(--dentra-border);
+}
+.dentra-lp-compare__table th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dentra-text-secondary);
+}
+.dentra-lp-compare__table td:first-child, .dentra-lp-compare__table th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.dentra-lp-compare__highlight {
+  background: var(--dentra-sage-light);
+  font-weight: 600;
+  color: var(--dentra-text);
+}
+
+/* --- STEPS --- */
+.dentra-lp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dentra-space-24);
+  margin-top: var(--dentra-space-32);
+}
+.dentra-lp-step { text-align: center; }
+.dentra-lp-step__number {
+  width: 40px; height: 40px;
+  border: 2px solid var(--dentra-navy);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--dentra-ui);
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin: 0 auto var(--dentra-space-12);
+  color: var(--dentra-text);
+}
+.dentra-lp-step__title {
+  font-family: var(--dentra-ui);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--dentra-space-8);
+  color: var(--dentra-text);
+}
+.dentra-lp-step__text {
+  font-family: var(--dentra-body);
+  font-size: 0.9375rem;
+  color: var(--dentra-text-body);
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto;
+}
+@media (min-width: 750px) {
+  .dentra-lp-steps { flex-direction: row; justify-content: center; }
+  .dentra-lp-step { flex: 1; max-width: 320px; }
+}
+
+/* --- FINAL CTA --- */
+.dentra-lp-final-cta { padding: var(--dentra-space-64) 0; text-align: center; }
+.dentra-lp-final-cta__heading {
+  font-family: var(--dentra-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  margin-bottom: var(--dentra-space-12);
+  color: var(--dentra-text);
+}
+.dentra-lp-final-cta__sub {
+  font-family: var(--dentra-body);
+  font-size: 1rem;
+  color: var(--dentra-text-body);
+  margin-bottom: var(--dentra-space-24);
+}
+/* Inherit text colour from section shell when on dark backgrounds */
+.dentra-section--navy .dentra-lp-final-cta__heading,
+.color-scheme-3 .dentra-lp-final-cta__heading { color: var(--dentra-warm-white); }
+.dentra-section--navy .dentra-lp-final-cta__sub,
+.color-scheme-3 .dentra-lp-final-cta__sub { color: rgba(253, 250, 246, 0.7); }
+@media (min-width: 750px) {
+  .dentra-lp-final-cta__heading { font-size: 2.25rem; }
+}

@@ -1,0 +1,88 @@
+{%- comment -%} Dentra: Email signup with first-order incentive {%- endcomment -%}
+<section class="dentra-section dentra-section--navy dentra-email-signup">
+  <div class="dentra-container dentra-email-signup__inner">
+    <p class="dentra-eyebrow dentra-email-signup__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="dentra-h2 dentra-email-signup__heading">{{ section.settings.heading }}</h2>
+    <p class="dentra-body dentra-email-signup__sub">{{ section.settings.subtext }}</p>
+
+    {% form 'customer', class: 'dentra-email-signup__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {% if form.posted_successfully? %}
+        <div class="dentra-email-signup__success">
+          <p class="dentra-email-signup__success-line">{{ section.settings.success_text }}</p>
+          {% if section.settings.discount_code != blank %}
+            <p class="dentra-email-signup__code">{{ section.settings.discount_code }}</p>
+            <p class="dentra-email-signup__code-hint">Use this code at checkout.</p>
+          {% endif %}
+        </div>
+      {% else %}
+        {% if form.errors %}
+          <p class="dentra-email-signup__error">Please enter a valid email address.</p>
+        {% endif %}
+        <div class="dentra-email-signup__row">
+          <input
+            type="email"
+            name="contact[email]"
+            class="dentra-email-signup__input"
+            placeholder="Your email address"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="dentra-email-signup__btn">{{ section.settings.button_label }}</button>
+        </div>
+        <p class="dentra-email-signup__privacy">No spam. Unsubscribe any time.</p>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+<style>
+  .dentra-email-signup { padding: var(--dentra-space-96) 0; }
+  .dentra-email-signup__inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .dentra-email-signup__eyebrow { color: var(--dentra-sage); }
+  .dentra-email-signup__heading { color: var(--dentra-cream, #F5F0E8); margin: var(--dentra-space-12) 0 var(--dentra-space-16); }
+  .dentra-email-signup__sub { color: var(--dentra-navy-muted-text, #B0B8CA); margin-bottom: var(--dentra-space-32); }
+  .dentra-email-signup__row { display: flex; gap: var(--dentra-space-8); max-width: 480px; margin: 0 auto; }
+  .dentra-email-signup__input {
+    flex: 1; padding: var(--dentra-space-16); font-family: var(--dentra-body);
+    font-size: 1rem; color: var(--dentra-text);
+    background: var(--dentra-warm-white); border: 1px solid transparent; border-radius: 0;
+  }
+  .dentra-email-signup__input:focus { outline: 2px solid var(--dentra-sage); }
+  .dentra-email-signup__btn {
+    font-family: var(--dentra-ui); font-size: 0.9375rem; font-weight: 600;
+    padding: var(--dentra-space-16) var(--dentra-space-32);
+    background: var(--dentra-sage); color: var(--dentra-navy);
+    border: none; border-radius: 0; cursor: pointer;
+    transition: background var(--dentra-transition-base);
+  }
+  .dentra-email-signup__btn:hover { background: #8FB093; }
+  .dentra-email-signup__privacy { font-family: var(--dentra-body); font-size: 0.8125rem; color: var(--dentra-navy-muted-text, #B0B8CA); margin-top: var(--dentra-space-12); }
+  .dentra-email-signup__error { font-family: var(--dentra-body); font-size: 0.875rem; color: #E2A9A9; margin-bottom: var(--dentra-space-8); }
+  .dentra-email-signup__success-line { font-family: var(--dentra-body); font-size: 1.0625rem; color: var(--dentra-cream, #F5F0E8); }
+  .dentra-email-signup__code {
+    font-family: var(--dentra-ui); font-weight: 700; font-size: 1.5rem; letter-spacing: 0.08em;
+    color: var(--dentra-sage); border: 1px dashed var(--dentra-sage);
+    display: inline-block; padding: var(--dentra-space-8) var(--dentra-space-24); margin-top: var(--dentra-space-12);
+  }
+  .dentra-email-signup__code-hint { font-family: var(--dentra-body); font-size: 0.8125rem; color: var(--dentra-navy-muted-text, #B0B8CA); margin-top: var(--dentra-space-8); }
+  @media (max-width: 749px) {
+    .dentra-email-signup { padding: var(--dentra-space-64) 0; }
+    .dentra-email-signup__row { flex-direction: column; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Dentra Email Signup",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Join Lead & Paw" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "10% Off Your First Order" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Practical dog health tips and early access to new products. No noise." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get 10% off" },
+    { "type": "text", "id": "discount_code", "label": "Discount code shown on success", "default": "WELCOME10" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Welcome to Lead & Paw. Here's your code:" }
+  ],
+  "presets": [{ "name": "Dentra Email Signup" }]
+}
+{% endschema %}

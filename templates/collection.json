@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "shop": {
+      "type": "dentra-shop-grid",
+      "blocks": {
+        "g_health": {
+          "type": "group",
+          "settings": {
+            "label": "Daily Health",
+            "note": "Sprays, balm and wipes for teeth, ears, skin and paws. Use daily, see the difference in weeks."
+          }
+        },
+        "p_dental": {
+          "type": "product",
+          "settings": {
+            "product": "dentra-dental-spray",
+            "tagline": "Targets plaque at the gum line — no brushing, no chews.",
+            "badge": "Best seller"
+          }
+        },
+        "p_ear": {
+          "type": "product",
+          "settings": {
+            "product": "lead-paw-ear-cleaner",
+            "tagline": "Gentle mint cleanser for waxy, itchy or smelly ears.",
+            "badge": ""
+          }
+        },
+        "p_skin": {
+          "type": "product",
+          "settings": {
+            "product": "lead-paw-skin-soothing-spray",
+            "tagline": "A fine mist that stays on the skin your dog keeps scratching.",
+            "badge": ""
+          }
+        },
+        "p_balm": {
+          "type": "product",
+          "settings": {
+            "product": "lead-paw-paw-balm",
+            "tagline": "Softens rough, dry pads and noses. Safe if licked.",
+            "badge": "New"
+          }
+        },
+        "g_walk": {
+          "type": "group",
+          "settings": {
+            "label": "The Walk",
+            "note": "Kit that makes the daily walk easier."
+          }
+        },
+        "p_set": {
+          "type": "product",
+          "settings": {
+            "product": "lead-paw-hands-free-walking-set",
+            "tagline": "Reflective lead on a waist belt with a zipped bag. Both hands free.",
+            "badge": "New"
+          }
+        },
+        "p_wipes": {
+          "type": "product",
+          "settings": {
+            "product": "lead-paw-pet-wipes",
+            "tagline": "Clean paws in under a minute. No bath, no rinse.",
+            "badge": "New"
+          }
+        }
+      },
+      "block_order": [
+        "g_health",
+        "p_dental",
+        "p_ear",
+        "p_skin",
+        "p_balm",
+        "p_wipes",
+        "g_walk",
+        "p_set"
+      ],
+      "settings": {
+        "background": "warm",
+        "eyebrow": "THE LEAD & PAW RANGE",
+        "heading": "Everyday Care, Done Properly",
+        "intro": "Simple daily products for the parts of your dog that take the most wear — teeth, ears, skin, paws and the walk itself."
+      }
+    }
+  },
+  "order": [
+    "shop"
+  ]
+}

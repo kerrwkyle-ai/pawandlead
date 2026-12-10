@@ -1,0 +1,163 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-expect {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-expect { padding: 96px 24px; }
+  }
+  .dentra-pdp-expect__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-expect__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-expect__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-expect__title { font-size: 36px; }
+  }
+  .dentra-pdp-expect__timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .dentra-pdp-expect__timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background-color: var(--dentra-border);
+  }
+  .dentra-pdp-expect__item {
+    position: relative;
+    padding-bottom: 32px;
+  }
+  .dentra-pdp-expect__item:last-child {
+    padding-bottom: 0;
+  }
+  .dentra-pdp-expect__item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--dentra-sage);
+    border: 2px solid var(--dentra-warm-white);
+  }
+  .dentra-pdp-expect__item-title {
+    font-family: var(--dentra-ui);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 6px;
+  }
+  .dentra-pdp-expect__item-body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-pdp-expect__honest {
+    background-color: var(--dentra-sage-light);
+    border-left: 3px solid var(--dentra-sage);
+    padding: 20px 24px;
+    margin-top: 40px;
+    border-radius: 0 4px 4px 0;
+  }
+  .dentra-pdp-expect__honest-title {
+    font-family: var(--dentra-ui);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 8px;
+  }
+  .dentra-pdp-expect__honest p {
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+</style>
+
+<section class="dentra-pdp-expect" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-expect__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-expect__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-expect__title">{{ section.settings.title }}</h2>
+    <div class="dentra-pdp-expect__timeline">
+      {% for block in section.blocks %}
+        {% if block.type == 'milestone' %}
+          <div class="dentra-pdp-expect__item" {{ block.shopify_attributes }}>
+            <div class="dentra-pdp-expect__item-title">{{ block.settings.milestone_title }}</div>
+            <p class="dentra-pdp-expect__item-body">{{ block.settings.milestone_body }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if section.settings.honest_title != blank %}
+      <div class="dentra-pdp-expect__honest">
+        <div class="dentra-pdp-expect__honest-title">{{ section.settings.honest_title }}</div>
+        <p>{{ section.settings.honest_body }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP What to Expect",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What to Expect" },
+    { "type": "text", "id": "title", "label": "Title", "default": "A Realistic Timeline" },
+    { "type": "text", "id": "honest_title", "label": "Honest limitations title", "default": "Honest Limitations" },
+    { "type": "textarea", "id": "honest_body", "label": "Honest limitations body", "default": "This spray supports daily dental hygiene — it doesn't replace professional veterinary dental care. If your dog has advanced dental disease, broken teeth, or severe gum inflammation, see your vet first. No dental product can reverse existing tartar — only a professional cleaning can do that." }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Timeline milestone",
+      "settings": [
+        { "type": "text", "id": "milestone_title", "label": "Title" },
+        { "type": "textarea", "id": "milestone_body", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP What to Expect",
+    "blocks": [
+      { "type": "milestone", "settings": { "milestone_title": "Week 1–2: Building the Routine", "milestone_body": "Your dog gets used to the spray. You'll notice the application gets faster each day. Some owners report fresher breath within the first week." } },
+      { "type": "milestone", "settings": { "milestone_title": "Week 2–4: The Spray Is Working", "milestone_body": "With daily use, the active ingredients are consistently reaching the gum line. You may notice breath improvement and less yellow-looking build-up on the teeth." } },
+      { "type": "milestone", "settings": { "milestone_title": "Month 2–3: Visible Difference", "milestone_body": "Teeth may look cleaner, gums may appear healthier. The daily routine is now second nature for both you and your dog." } },
+      { "type": "milestone", "settings": { "milestone_title": "Ongoing: Maintenance", "milestone_body": "Like brushing your own teeth, dental care isn't a one-time fix. Continued daily use supports ongoing gum line hygiene and helps manage biofilm before it hardens." } }
+    ]
+  }]
+}
+{% endschema %}

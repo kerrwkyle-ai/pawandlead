@@ -1,0 +1,86 @@
+{%- comment -%}
+  Lead & Paw — Reusable Button Snippet
+  Usage: {% render 'dentra-button', label: 'Shop Now', url: '/products/dentra-dental-spray', style: 'primary' %}
+  Styles: primary (sage bg), outline (navy border), accent (navy bg)
+{%- endcomment -%}
+
+{%- liquid
+  assign btn_label = label | default: 'Learn More'
+  assign btn_url = url | default: '#'
+  assign btn_style = style | default: 'primary'
+-%}
+
+<style>
+  .dentra-btn {
+    display: inline-block;
+    font-family: var(--dentra-ui);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 0;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    text-align: center;
+    line-height: 1;
+  }
+  .dentra-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* Primary — sage background */
+  .dentra-btn--primary {
+    background-color: var(--dentra-sage);
+    color: var(--dentra-warm-white);
+    border-color: var(--dentra-sage);
+  }
+  .dentra-btn--primary:hover {
+    background-color: var(--dentra-sage-dark);
+    border-color: var(--dentra-sage-dark);
+    color: var(--dentra-warm-white);
+  }
+
+  /* Outline — navy border */
+  .dentra-btn--outline {
+    background-color: transparent;
+    color: var(--dentra-navy);
+    border-color: var(--dentra-navy);
+  }
+  .dentra-btn--outline:hover {
+    background-color: var(--dentra-navy);
+    color: var(--dentra-warm-white);
+  }
+
+  /* Accent — navy background */
+  .dentra-btn--accent {
+    background-color: var(--dentra-navy);
+    color: var(--dentra-warm-white);
+    border-color: var(--dentra-navy);
+  }
+  .dentra-btn--accent:hover {
+    opacity: 0.9;
+  }
+
+  /* On navy backgrounds — warm white button */
+  .dentra-btn--on-dark {
+    background-color: var(--dentra-warm-white);
+    color: var(--dentra-navy);
+    border-color: var(--dentra-warm-white);
+  }
+  .dentra-btn--on-dark:hover {
+    opacity: 0.9;
+  }
+</style>
+
+{%- if type == 'submit' -%}
+  <button type="submit" class="dentra-btn dentra-btn--{{ btn_style }}">
+    {{ btn_label }}
+  </button>
+{%- else -%}
+  <a href="{{ btn_url }}" class="dentra-btn dentra-btn--{{ btn_style }}">
+    {{ btn_label }}
+  </a>
+{%- endif -%}

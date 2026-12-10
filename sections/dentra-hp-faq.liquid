@@ -1,0 +1,100 @@
+{%- comment -%}
+  Dentra Homepage FAQ
+  Accordion using native <details>. Consumes brand system tokens.
+{%- endcomment -%}
+
+{%- assign bg_class = 'dentra-section--warm' -%}
+{%- if section.settings.background == 'stone' -%}{%- assign bg_class = 'dentra-section--stone' -%}{%- endif -%}
+
+<section class="dentra-section {{ bg_class }}">
+  <div class="dentra-container--text">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dentra-h1 dentra-text-center" style="margin-bottom: var(--dentra-space-48);">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="dentra-hp-faq">
+      {%- for block in section.blocks -%}
+        <details class="dentra-hp-faq__item" {{ block.shopify_attributes }}>
+          <summary class="dentra-hp-faq__q">
+            <span class="dentra-h4">{{ block.settings.question }}</span>
+            <svg class="dentra-hp-faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </summary>
+          <div class="dentra-hp-faq__a dentra-body">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .dentra-hp-faq__item {
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-hp-faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--dentra-space-24) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .dentra-hp-faq__q::-webkit-details-marker { display: none; }
+  .dentra-hp-faq__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--dentra-text-secondary);
+    transition: transform 200ms ease;
+  }
+  .dentra-hp-faq__item[open] .dentra-hp-faq__icon {
+    transform: rotate(45deg);
+  }
+  .dentra-hp-faq__a {
+    padding: 0 0 var(--dentra-space-24);
+    color: var(--dentra-text-body);
+    line-height: 1.6;
+  }
+  .dentra-hp-faq__a p { margin-bottom: var(--dentra-space-12); }
+  .dentra-hp-faq__a p:last-child { margin-bottom: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "HP FAQ",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "warm", "label": "Warm White" },
+        { "value": "stone", "label": "Stone" }
+      ],
+      "default": "stone"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HP FAQ"
+    }
+  ]
+}
+{% endschema %}

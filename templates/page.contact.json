@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": {
+      "type": "dentra-hiw-hero",
+      "settings": {
+        "eyebrow": "Get in Touch",
+        "title": "Contact Us",
+        "subtitle": "Have a question about your order or our products? We're here to help."
+      }
+    },
+    "form": {
+      "type": "dentra-contact-form",
+      "settings": {
+        "background": "warm-white",
+        "eyebrow": "",
+        "title": "Send Us a Message",
+        "subtitle": "Fill out the form below and we'll get back to you as quickly as we can.",
+        "email": "hello@leadandpaw.co.uk",
+        "response_time": "We aim to reply within 24 hours, Monday to Friday."
+      }
+    },
+    "faq": {
+      "type": "dentra-collapsible",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "Quick Answers",
+        "title": "Before You Get in Touch"
+      },
+      "blocks": {
+        "q1": { "type": "item", "settings": { "heading": "Where is my order?", "content": "<p>You'll receive a tracking link by email once your order has shipped. Delivery typically takes 7–10 working days. If your tracking hasn't updated for more than 5 working days, get in touch and we'll look into it for you.</p>" } },
+        "q2": { "type": "item", "settings": { "heading": "Can I change or cancel my order?", "content": "<p>We process orders quickly. If you need to make a change, email us as soon as possible and we'll do our best. Once an order has shipped, we can't make changes — but our 30-day guarantee means you can return it if needed.</p>" } },
+        "q3": { "type": "item", "settings": { "heading": "How do I return a product?", "content": "<p>Email us at hello@leadandpaw.co.uk within 30 days of delivery. We'll process your refund within 5–7 working days. For hygiene reasons, we don't require opened products to be returned.</p>" } },
+        "q4": { "type": "item", "settings": { "heading": "Do you offer wholesale or bulk orders?", "content": "<p>Not at this time. We're a small team focused on delivering the best possible experience for individual dog owners.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"]
+    }
+  },
+  "order": ["hero", "form", "faq"]
+}

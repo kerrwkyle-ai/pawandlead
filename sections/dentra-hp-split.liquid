@@ -1,0 +1,173 @@
+{%- comment -%}
+  Dentra Homepage Split
+  Image on one side, text on the other. Alternates direction.
+  Consumes brand system typography, spacing, section shells.
+{%- endcomment -%}
+
+{%- assign bg_class = 'dentra-section--warm' -%}
+{%- if section.settings.background == 'stone' -%}{%- assign bg_class = 'dentra-section--stone' -%}{%- endif -%}
+{%- if section.settings.background == 'sage' -%}{%- assign bg_class = 'dentra-section--sage' -%}{%- endif -%}
+
+<section class="dentra-section {{ bg_class }}">
+  <div class="dentra-container--narrow">
+    <div class="dentra-hp-split {% if section.settings.image_position == 'right' %}dentra-hp-split--reverse{% endif %}">
+      <div class="dentra-hp-split__media">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.image_alt, class: 'dentra-hp-split__img' }}
+        {%- else -%}
+          <div class="dentra-hp-split__placeholder">
+            <span class="dentra-caption">{{ section.settings.image_alt | default: 'Image placeholder' }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="dentra-hp-split__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="dentra-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        <h2 class="dentra-h1" style="margin-bottom: var(--dentra-space-24);">{{ section.settings.heading }}</h2>
+
+        {%- if section.settings.body != blank -%}
+          <div class="dentra-body-l">{{ section.settings.body }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.citation != blank -%}
+          <p class="dentra-citation">{{ section.settings.citation }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank -%}
+          <div style="margin-top: var(--dentra-space-32);">
+            <a href="{{ section.settings.cta_link }}" class="dentra-btn dentra-btn--primary dentra-btn--full-mobile">{{ section.settings.cta_label }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dentra-hp-split {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dentra-space-32);
+    align-items: center;
+  }
+  .dentra-hp-split__media {
+    width: 100%;
+  }
+  .dentra-hp-split__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .dentra-hp-split__placeholder {
+    aspect-ratio: 4/5;
+    background: var(--dentra-stone);
+    border: 1px dashed var(--dentra-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--dentra-space-16);
+  }
+  .dentra-hp-split__copy {
+    width: 100%;
+  }
+  .dentra-hp-split__copy .dentra-body-l p {
+    margin-bottom: var(--dentra-space-16);
+    color: var(--dentra-text-body);
+  }
+  .dentra-hp-split__copy .dentra-body-l p:last-child {
+    margin-bottom: 0;
+  }
+  @media (min-width: 750px) {
+    .dentra-hp-split {
+      flex-direction: row;
+      gap: var(--dentra-space-64);
+    }
+    .dentra-hp-split--reverse {
+      flex-direction: row-reverse;
+    }
+    .dentra-hp-split__media {
+      width: 45%;
+      flex-shrink: 0;
+    }
+    .dentra-hp-split__copy {
+      width: 55%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "HP Split",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "warm", "label": "Warm White" },
+        { "value": "stone", "label": "Stone" },
+        { "value": "sage", "label": "Sage Light" }
+      ],
+      "default": "warm"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body"
+    },
+    {
+      "type": "text",
+      "id": "citation",
+      "label": "Citation"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HP Split"
+    }
+  ]
+}
+{% endschema %}

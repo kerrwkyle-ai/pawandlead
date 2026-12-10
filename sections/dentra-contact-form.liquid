@@ -1,0 +1,182 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-contact-form {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-contact-form { padding: 96px 24px; }
+  }
+  .dentra-contact-form__inner {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .dentra-contact-form__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-contact-form__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-contact-form__title { font-size: 36px; }
+  }
+  .dentra-contact-form__subtitle {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .dentra-contact-form__info {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 40px;
+    padding: 24px;
+    background: var(--dentra-sage-light);
+    border-radius: 4px;
+  }
+  .dentra-contact-form__info-item {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    color: var(--dentra-deep);
+  }
+  .dentra-contact-form__info-item strong {
+    color: var(--dentra-navy);
+  }
+  .dentra-contact-form__field {
+    margin-bottom: 20px;
+  }
+  .dentra-contact-form__label {
+    display: block;
+    font-family: var(--dentra-ui);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dentra-navy);
+    margin-bottom: 6px;
+  }
+  .dentra-contact-form__input,
+  .dentra-contact-form__textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    color: var(--dentra-deep);
+    background: #fff;
+    border: 1px solid var(--dentra-border);
+    border-radius: 2px;
+    transition: border-color 0.2s ease;
+  }
+  .dentra-contact-form__input:focus,
+  .dentra-contact-form__textarea:focus {
+    outline: none;
+    border-color: var(--dentra-sage);
+  }
+  .dentra-contact-form__textarea {
+    min-height: 160px;
+    resize: vertical;
+  }
+  .dentra-contact-form__submit {
+    width: 100%;
+    margin-top: 8px;
+  }
+</style>
+
+<section class="dentra-contact-form" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-contact-form__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-contact-form__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-contact-form__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+      <p class="dentra-contact-form__subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    {% if section.settings.email != blank or section.settings.response_time != blank %}
+      <div class="dentra-contact-form__info">
+        {% if section.settings.email != blank %}
+          <div class="dentra-contact-form__info-item">
+            <strong>Email:</strong> {{ section.settings.email }}
+          </div>
+        {% endif %}
+        {% if section.settings.response_time != blank %}
+          <div class="dentra-contact-form__info-item">
+            <strong>Response time:</strong> {{ section.settings.response_time }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% form 'contact' %}
+      {% if form.posted_successfully? %}
+        <p class="dentra-contact-form__subtitle" style="color: var(--dentra-sage-dark);">
+          Thank you for your message. We'll get back to you within 24 hours.
+        </p>
+      {% else %}
+        {% if form.errors %}
+          <div style="color: #c0392b; margin-bottom: 20px; font-family: var(--dentra-body); font-size: 15px;">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="dentra-contact-form__field">
+          <label class="dentra-contact-form__label" for="contact-name">Name</label>
+          <input class="dentra-contact-form__input" type="text" id="contact-name" name="contact[name]" required>
+        </div>
+
+        <div class="dentra-contact-form__field">
+          <label class="dentra-contact-form__label" for="contact-email">Email</label>
+          <input class="dentra-contact-form__input" type="email" id="contact-email" name="contact[email]" required>
+        </div>
+
+        <div class="dentra-contact-form__field">
+          <label class="dentra-contact-form__label" for="contact-order">Order number (optional)</label>
+          <input class="dentra-contact-form__input" type="text" id="contact-order" name="contact[order_number]">
+        </div>
+
+        <div class="dentra-contact-form__field">
+          <label class="dentra-contact-form__label" for="contact-message">Message</label>
+          <textarea class="dentra-contact-form__textarea" id="contact-message" name="contact[body]" required></textarea>
+        </div>
+
+        <div class="dentra-contact-form__submit">
+          {% render 'dentra-button', label: 'Send Message', style: 'primary', type: 'submit' %}
+        </div>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "text", "id": "email", "label": "Email address" },
+    { "type": "text", "id": "response_time", "label": "Response time" }
+  ],
+  "presets": [{ "name": "Contact Form" }]
+}
+{% endschema %}

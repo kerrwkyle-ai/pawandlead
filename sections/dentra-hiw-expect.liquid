@@ -1,0 +1,226 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-expect {
+    background-color: var(--dentra-warm-white);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-expect {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-expect__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-hiw-expect__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-expect__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 32px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-expect__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-expect__intro {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-bottom: 40px;
+  }
+  .dentra-hiw-expect__timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid var(--dentra-sage);
+  }
+  .dentra-hiw-expect__phase {
+    position: relative;
+    margin-bottom: 32px;
+    padding-bottom: 8px;
+  }
+  .dentra-hiw-expect__phase:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .dentra-hiw-expect__phase::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--dentra-sage);
+    border-radius: 50%;
+  }
+  .dentra-hiw-expect__phase-label {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 8px;
+  }
+  .dentra-hiw-expect__phase-text {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-hiw-expect__honest {
+    background-color: var(--dentra-sage-light);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-top: 40px;
+  }
+  .dentra-hiw-expect__honest-title {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 12px;
+  }
+  .dentra-hiw-expect__honest-body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+</style>
+
+<section class="dentra-hiw-expect">
+  <div class="dentra-hiw-expect__inner">
+    <div class="dentra-hiw-expect__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-expect__title">{{ section.settings.title }}</h2>
+    <p class="dentra-hiw-expect__intro">{{ section.settings.intro }}</p>
+
+    {% if section.blocks.size > 0 %}
+      <div class="dentra-hiw-expect__timeline">
+        {% for block in section.blocks %}
+          {% if block.type == 'phase' %}
+            <div class="dentra-hiw-expect__phase" {{ block.shopify_attributes }}>
+              <div class="dentra-hiw-expect__phase-label">{{ block.settings.label }}</div>
+              <p class="dentra-hiw-expect__phase-text">{{ block.settings.text }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.honest_title != blank %}
+      <div class="dentra-hiw-expect__honest">
+        <div class="dentra-hiw-expect__honest-title">{{ section.settings.honest_title }}</div>
+        <p class="dentra-hiw-expect__honest-body">{{ section.settings.honest_body }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW What to Expect",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What to Expect"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Honest Expectations, No Overnight Miracles"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "Dental health is a long game. Here's a realistic timeline of what consistent daily use may support — because we'd rather you know what to expect than be disappointed by promises we can't keep."
+    },
+    {
+      "type": "text",
+      "id": "honest_title",
+      "label": "Honest limitations title",
+      "default": "What the spray won't do"
+    },
+    {
+      "type": "textarea",
+      "id": "honest_body",
+      "label": "Honest limitations body",
+      "default": "This spray is not a substitute for professional veterinary dental care. It won't remove existing tartar (only a vet can do that under anaesthetic). It won't reverse advanced dental disease. And it won't work if it stays in the cupboard — consistency is what makes it effective. What it does is support your dog's daily dental hygiene in a way that's simple enough to actually do every day."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "phase",
+      "name": "Timeline phase",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Phase label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Phase text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW What to Expect",
+      "blocks": [
+        {
+          "type": "phase",
+          "settings": {
+            "label": "Week 1–2",
+            "text": "Your dog gets used to the spray. You might notice fresher breath within the first few days as the formula begins working along the gum line. This is the adjustment period — some dogs accept it immediately, others need a few days."
+          }
+        },
+        {
+          "type": "phase",
+          "settings": {
+            "label": "Week 2–4",
+            "text": "With consistent daily use, the spray supports the ongoing disruption of biofilm formation at the gum line. You may notice cleaner-looking teeth and continued improvement in breath freshness."
+          }
+        },
+        {
+          "type": "phase",
+          "settings": {
+            "label": "Month 2–3",
+            "text": "This is where consistent use shows its value. The daily support helps maintain a healthier oral environment. Many pet parents notice a visible difference at their dog's next vet checkup."
+          }
+        },
+        {
+          "type": "phase",
+          "settings": {
+            "label": "Ongoing",
+            "text": "Biofilm reforms every day — that's just biology. The spray works as part of a daily routine, not as a one-time fix. Consistent use supports long-term dental health alongside regular vet checkups."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

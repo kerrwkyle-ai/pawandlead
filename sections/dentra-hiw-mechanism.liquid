@@ -1,0 +1,229 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-mechanism {
+    background-color: var(--dentra-warm-white);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-mechanism {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-mechanism__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-hiw-mechanism__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-mechanism__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 32px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-mechanism__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-mechanism__body p {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-bottom: 24px;
+  }
+  .dentra-hiw-mechanism__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-hiw-mechanism__highlight {
+    background-color: var(--dentra-sage-light);
+    border-radius: 4px;
+    padding: 32px 28px;
+    margin: 40px 0;
+  }
+  .dentra-hiw-mechanism__highlight-title {
+    font-family: var(--dentra-display);
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-mechanism__highlight p {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-hiw-mechanism__points {
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 20px;
+  }
+  .dentra-hiw-mechanism__point {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .dentra-hiw-mechanism__point-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background-color: var(--dentra-sage);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dentra-warm-white);
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .dentra-hiw-mechanism__point-text {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+  }
+  .dentra-hiw-mechanism__point-text strong {
+    color: var(--dentra-navy);
+    font-weight: 600;
+  }
+</style>
+
+<section class="dentra-hiw-mechanism">
+  <div class="dentra-hiw-mechanism__inner">
+    <div class="dentra-hiw-mechanism__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-mechanism__title">{{ section.settings.title }}</h2>
+
+    <div class="dentra-hiw-mechanism__body">
+      {{ section.settings.body_intro }}
+    </div>
+
+    {% if section.settings.highlight_title != blank %}
+      <div class="dentra-hiw-mechanism__highlight">
+        <div class="dentra-hiw-mechanism__highlight-title">{{ section.settings.highlight_title }}</div>
+        <p>{{ section.settings.highlight_body }}</p>
+      </div>
+    {% endif %}
+
+    <div class="dentra-hiw-mechanism__body">
+      {{ section.settings.body_after }}
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      <ul class="dentra-hiw-mechanism__points">
+        {% for block in section.blocks %}
+          <li class="dentra-hiw-mechanism__point" {{ block.shopify_attributes }}>
+            <span class="dentra-hiw-mechanism__point-icon">{{ forloop.index }}</span>
+            <span class="dentra-hiw-mechanism__point-text">{{ block.settings.text }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW Mechanism",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Difference"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Direct Contact. That's the Difference."
+    },
+    {
+      "type": "richtext",
+      "id": "body_intro",
+      "label": "Body intro",
+      "default": "<p>Lead & Paw Dental Spray is designed to do what chews, water additives, and even brushing often can't: deliver active ingredients directly to the gum line, where biofilm forms.</p><p>When you spray it into your dog's mouth, the liquid formula reaches the tight spaces along the gum line that solid products simply can't access. It doesn't rely on chewing action, dilution in water, or your dog sitting still for a brushing session.</p>"
+    },
+    {
+      "type": "text",
+      "id": "highlight_title",
+      "label": "Highlight box title",
+      "default": "Why spray delivery matters"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_body",
+      "label": "Highlight box body",
+      "default": "A liquid spray can reach areas that solid products physically can't. It flows into the spaces along the gum line, coats the tooth surface evenly, and maintains contact with the areas where biofilm is actively forming — the spaces that matter most for your dog's dental health."
+    },
+    {
+      "type": "richtext",
+      "id": "body_after",
+      "label": "Body after highlight",
+      "default": "<p>This isn't about replacing brushing or vet checkups. It's about giving your dog consistent, daily support in the one area where other products leave a gap. Think of it as the step that fills the space between what you're already doing and what your dog's teeth actually need.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Key point",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Point text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW Mechanism",
+      "blocks": [
+        {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>Direct gum-line delivery</strong> — the spray reaches the tight spaces where biofilm actually forms, unlike chews that only work on the tooth surface.</p>"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>No dilution</strong> — unlike water additives, the formula is applied at full strength directly where it needs to work.</p>"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>No cooperation needed</strong> — a quick spray takes seconds. No wrestling your dog into a brushing session, no hoping they chew on the right side.</p>"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "text": "<p><strong>Consistent daily support</strong> — biofilm reforms every day, so daily application helps stay ahead of the cycle rather than playing catch-up.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

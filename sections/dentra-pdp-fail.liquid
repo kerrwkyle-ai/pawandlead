@@ -1,0 +1,130 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-fail {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-fail { padding: 96px 24px; }
+  }
+  .dentra-pdp-fail__inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-fail__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-fail__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-fail__title { font-size: 36px; }
+  }
+  .dentra-pdp-fail__grid {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-fail__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+  .dentra-pdp-fail__card {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 28px 24px;
+  }
+  .dentra-pdp-fail__card-title {
+    font-family: var(--dentra-ui);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 8px;
+  }
+  .dentra-pdp-fail__card-body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-pdp-fail__card-verdict {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dentra-sage-dark);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--dentra-border);
+  }
+</style>
+
+<section class="dentra-pdp-fail" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-fail__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-fail__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-fail__title">{{ section.settings.title }}</h2>
+    <div class="dentra-pdp-fail__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-pdp-fail__card" {{ block.shopify_attributes }}>
+          <div class="dentra-pdp-fail__card-title">{{ block.settings.card_title }}</div>
+          <p class="dentra-pdp-fail__card-body">{{ block.settings.card_body }}</p>
+          {% if block.settings.verdict != blank %}
+            <div class="dentra-pdp-fail__card-verdict">{{ block.settings.verdict }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Why Others Fail",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Delivery Gap" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Why Other Products Fall Short" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Comparison card",
+      "settings": [
+        { "type": "text", "id": "card_title", "label": "Title" },
+        { "type": "textarea", "id": "card_body", "label": "Body" },
+        { "type": "text", "id": "verdict", "label": "Verdict line" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Why Others Fail",
+    "blocks": [
+      { "type": "card", "settings": { "card_title": "Dental Chews", "card_body": "Work by mechanical scraping as your dog chews. Effective on tooth surfaces, but the chewing action can't reach below the gum line where biofilm starts.", "verdict": "Surface-level only" } },
+      { "type": "card", "settings": { "card_title": "Water Additives", "card_body": "Diluted across the entire water bowl. By the time your dog drinks, the active ingredients are spread too thin to concentrate where they're needed most.", "verdict": "Too diluted to target" } },
+      { "type": "card", "settings": { "card_title": "Toothbrushing", "card_body": "The gold standard — when done properly. But reaching every crevice on both sides, twice daily, with a cooperative dog? Very few owners manage it consistently.", "verdict": "Effective but impractical for most" } },
+      { "type": "card", "settings": { "card_title": "Breath Fresheners", "card_body": "Mask the smell without addressing the bacterial cause. If the biofilm is still forming, you're covering up the warning sign, not solving the problem.", "verdict": "Symptom masking only" } }
+    ]
+  }]
+}
+{% endschema %}

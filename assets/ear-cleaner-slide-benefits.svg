@@ -1,0 +1,25 @@
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+  <rect width="800" height="1000" fill="#FDFAF6"/>
+  <text x="400" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#1A2540">Why Pet Parents</text>
+  <text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#1A2540">Choose Lead &amp; Paw</text>
+  <rect x="80" y="230" width="640" height="120" rx="0" fill="#F3F0EB"/>
+  <circle cx="140" cy="290" r="24" fill="#7A9E7E"/>
+  <text x="140" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="178" y="280" font-size="20" font-weight="700" fill="#1A2540">Reaches the full ear canal</text>
+  <text x="178" y="308" font-size="17" font-weight="500" fill="#3D4553">The L-shaped canal that wipes never reach</text>
+  <rect x="80" y="370" width="640" height="120" rx="0" fill="#F3F0EB"/>
+  <circle cx="140" cy="430" r="24" fill="#7A9E7E"/>
+  <text x="140" y="438" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="178" y="420" font-size="20" font-weight="700" fill="#1A2540">30 seconds, once a week</text>
+  <text x="178" y="448" font-size="17" font-weight="500" fill="#3D4553">Apply, massage, let them shake. Done.</text>
+  <rect x="80" y="510" width="640" height="120" rx="0" fill="#F3F0EB"/>
+  <circle cx="140" cy="570" r="24" fill="#7A9E7E"/>
+  <text x="140" y="578" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="178" y="560" font-size="20" font-weight="700" fill="#1A2540">Dogs shake out debris naturally</text>
+  <text x="178" y="588" font-size="17" font-weight="500" fill="#3D4553">No invasive tools, no fighting your dog</text>
+  <rect x="80" y="650" width="640" height="120" rx="0" fill="#F3F0EB"/>
+  <circle cx="140" cy="710" r="24" fill="#7A9E7E"/>
+  <text x="140" y="718" text-anchor="middle" font-size="18" font-weight="700" fill="#FDFAF6">✓</text>
+  <text x="178" y="700" font-size="20" font-weight="700" fill="#1A2540">£14.99/bottle vs £80–200 at the vet</text>
+  <text x="178" y="728" font-size="17" font-weight="500" fill="#3D4553">Weekly prevention vs emergency treatment</text>
+</svg>

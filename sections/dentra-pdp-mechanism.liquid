@@ -1,0 +1,170 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-mechanism {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-mechanism { padding: 96px 24px; }
+  }
+  .dentra-pdp-mechanism__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-mechanism__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+  .dentra-pdp-mechanism__image {
+    aspect-ratio: 1 / 1;
+    background-color: var(--dentra-stone);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .dentra-pdp-mechanism__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dentra-pdp-mechanism__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 12px;
+  }
+  .dentra-pdp-mechanism__title {
+    font-family: var(--dentra-display);
+    font-size: 28px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-mechanism__title { font-size: 34px; }
+  }
+  .dentra-pdp-mechanism__body {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-bottom: 24px;
+  }
+  .dentra-pdp-mechanism__body p {
+    margin-bottom: 16px;
+  }
+  .dentra-pdp-mechanism__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-pdp-mechanism__points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dentra-pdp-mechanism__point {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .dentra-pdp-mechanism__point-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--dentra-sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .dentra-pdp-mechanism__point-icon svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--dentra-sage-dark);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dentra-pdp-mechanism__point-text {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--dentra-deep);
+  }
+</style>
+
+<section class="dentra-pdp-mechanism" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-mechanism__inner">
+    <div class="dentra-pdp-mechanism__image">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+      {% endif %}
+    </div>
+    <div>
+      {% if section.settings.eyebrow != blank %}
+        <div class="dentra-pdp-mechanism__eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h2 class="dentra-pdp-mechanism__title">{{ section.settings.title }}</h2>
+      <div class="dentra-pdp-mechanism__body">{{ section.settings.body }}</div>
+      {% if section.blocks.size > 0 %}
+        <ul class="dentra-pdp-mechanism__points">
+          {% for block in section.blocks %}
+            <li class="dentra-pdp-mechanism__point" {{ block.shopify_attributes }}>
+              <div class="dentra-pdp-mechanism__point-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="dentra-pdp-mechanism__point-text">{{ block.settings.text }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Mechanism",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Solution" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Direct Contact. That's the Difference." },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Lead & Paw Dental Spray delivers active ingredients directly to the gum line — the exact place where biofilm forms and where most products can't reach.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Key point",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Mechanism",
+    "blocks": [
+      { "type": "point", "settings": { "text": "Targeted spray reaches the gum line directly" } },
+      { "type": "point", "settings": { "text": "Active ingredients stay concentrated where they're needed" } },
+      { "type": "point", "settings": { "text": "No dilution, no reliance on chewing action" } },
+      { "type": "point", "settings": { "text": "Takes 10 seconds — no wrestling required" } }
+    ]
+  }]
+}
+{% endschema %}

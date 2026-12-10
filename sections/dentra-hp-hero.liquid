@@ -1,0 +1,199 @@
+{%- comment -%}
+  Lead & Paw Homepage Hero
+  Split layout: text left, image right.
+  Clean background — no overlay, no background image.
+  CalmfulWays pattern.
+{%- endcomment -%}
+
+<section class="dentra-hp-hero dentra-section--warm">
+  <div class="dentra-hp-hero__inner">
+    <div class="dentra-hp-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dentra-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 class="dentra-hp-hero__headline">{{ section.settings.headline }}</h1>
+
+      {%- if section.settings.subheadline != blank -%}
+        <p class="dentra-hp-hero__sub">{{ section.settings.subheadline }}</p>
+      {%- endif -%}
+
+      <div class="dentra-hp-hero__ctas">
+        {%- if section.settings.cta_1_label != blank -%}
+          <a href="{{ section.settings.cta_1_link }}" class="dentra-btn dentra-btn--primary dentra-btn--full-mobile">{{ section.settings.cta_1_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.cta_2_label != blank -%}
+          <a href="{{ section.settings.cta_2_link }}" class="dentra-btn dentra-btn--outline dentra-btn--full-mobile">{{ section.settings.cta_2_label }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.citation != blank -%}
+        <p class="dentra-citation">{{ section.settings.citation }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="dentra-hp-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'eager', alt: section.settings.image_alt, class: 'dentra-hp-hero__img' }}
+      {%- else -%}
+        <div class="dentra-hp-hero__placeholder">
+          <span class="dentra-caption">{{ section.settings.image_alt | default: 'Hero image placeholder' }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .dentra-hp-hero {
+    padding: var(--dentra-space-48, 3rem) 0;
+  }
+  .dentra-hp-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dentra-space-32, 2rem);
+    max-width: var(--dentra-container-max, 1200px);
+    margin: 0 auto;
+    padding: 0 var(--dentra-container-px, 1.5rem);
+    align-items: center;
+  }
+  .dentra-hp-hero__copy {
+    width: 100%;
+  }
+  .dentra-hp-hero__headline {
+    font-family: var(--dentra-display, Georgia, serif);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--dentra-text, #1A2540);
+    margin: 0 0 var(--dentra-space-24, 1.5rem);
+  }
+  .dentra-hp-hero__sub {
+    font-family: var(--dentra-body, 'Inter', sans-serif);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--dentra-text-body, #3D4553);
+    margin-bottom: var(--dentra-space-32, 2rem);
+    max-width: 480px;
+  }
+  .dentra-hp-hero__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dentra-space-12, 0.75rem);
+  }
+  .dentra-hp-hero__media {
+    width: 100%;
+  }
+  .dentra-hp-hero__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .dentra-hp-hero__placeholder {
+    aspect-ratio: 4/3;
+    background: var(--dentra-stone, #F3F0EB);
+    border: 1px dashed var(--dentra-border, #E0DBD4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--dentra-space-16, 1rem);
+  }
+  .dentra-hp-hero .dentra-citation {
+    margin-top: var(--dentra-space-24, 1.5rem);
+  }
+  @media (min-width: 750px) {
+    .dentra-hp-hero {
+      padding: var(--dentra-space-80, 5rem) 0;
+    }
+    .dentra-hp-hero__inner {
+      flex-direction: row;
+      align-items: center;
+    }
+    .dentra-hp-hero__copy {
+      width: 45%;
+      flex-shrink: 0;
+      padding-right: var(--dentra-space-48, 3rem);
+    }
+    .dentra-hp-hero__media {
+      width: 55%;
+    }
+    .dentra-hp-hero__headline {
+      font-size: 3rem;
+    }
+    .dentra-hp-hero__ctas {
+      flex-direction: row;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "HP Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "A relaxed dog in a warm, sunlit living room"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "DAILY DENTAL DEFENCE"
+    },
+    {
+      "type": "textarea",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Your Dog's Bad Breath Isn't Normal. It's a Warning."
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Sub-headline",
+      "default": "80% of dogs over 3 have dental disease — and bad breath is the first sign. Lead & Paw's dental spray targets the invisible cause that chews, water additives, and brushing miss."
+    },
+    {
+      "type": "text",
+      "id": "cta_1_label",
+      "label": "Primary CTA label",
+      "default": "Shop Lead & Paw Spray — £14.99"
+    },
+    {
+      "type": "url",
+      "id": "cta_1_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "cta_2_label",
+      "label": "Secondary CTA label",
+      "default": "See how it works ↓"
+    },
+    {
+      "type": "url",
+      "id": "cta_2_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "citation",
+      "label": "Citation",
+      "default": "Source: PDSA / British Veterinary Dental Association. VetCompass study, Royal Veterinary College."
+    }
+  ],
+  "presets": [
+    {
+      "name": "HP Hero"
+    }
+  ]
+}
+{% endschema %}

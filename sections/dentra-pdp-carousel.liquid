@@ -1,0 +1,126 @@
+{%- comment -%}
+  Lead & Paw Product Carousel
+  6 slides, each with a named persuasion job.
+  Images added via the customizer sidebar (image picker per block).
+  Auto-advances with dot navigation and swipe.
+{%- endcomment -%}
+
+{{ 'dentra-lp-carousel.js' | asset_url | script_tag }}
+
+<div class="dentra-pdp-carousel-wrap">
+  <div class="dentra-lp-carousel" data-carousel>
+    {%- for block in section.blocks -%}
+      <div class="dentra-lp-carousel__slide {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.label, class: 'dentra-lp-carousel__img' }}
+        {%- else -%}
+          <div class="dentra-pdp-carousel__placeholder">
+            <span class="dentra-caption">{{ block.settings.label | default: 'Add image' }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="dentra-lp-carousel__dots">
+    {%- for block in section.blocks -%}
+      <button class="dentra-lp-carousel__dot {% if forloop.first %}is-active{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .dentra-pdp-carousel-wrap {
+    width: 100%;
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--dentra-stone, #F3F0EB);
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__slide.is-active {
+    opacity: 1;
+    position: relative;
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .dentra-pdp-carousel__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dentra-stone, #F3F0EB);
+    border: 1px dashed var(--dentra-border, #E0DBD4);
+    text-align: center;
+    padding: var(--dentra-space-16, 1rem);
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--dentra-space-8, 0.5rem);
+    padding: var(--dentra-space-12, 0.75rem) 0;
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--dentra-text-muted, #8A8E96);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background 200ms ease;
+  }
+  .dentra-pdp-carousel-wrap .dentra-lp-carousel__dot.is-active {
+    background: var(--dentra-navy, #1A2540);
+    border-color: var(--dentra-navy, #1A2540);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Carousel",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Slide purpose",
+          "info": "Not shown to customers — just a reminder of what this slide does."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Carousel",
+      "blocks": [
+        { "type": "slide", "settings": { "label": "Hero — clean product shot" } },
+        { "type": "slide", "settings": { "label": "Transformation — before/after or proof" } },
+        { "type": "slide", "settings": { "label": "Objection handler — results timeline" } },
+        { "type": "slide", "settings": { "label": "Comparison — spray vs alternatives" } },
+        { "type": "slide", "settings": { "label": "Risk reversal — 90-day guarantee" } },
+        { "type": "slide", "settings": { "label": "Social proof — reviews" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,181 @@
+{%- comment -%}
+  Dentra: Welcome popup — 10% first-order offer.
+  Shows once per visitor (localStorage), 4s delay, dismissible.
+  Reopens in success state after form post to reveal the code.
+  Settings in Theme settings -> Lead & Paw Welcome Popup.
+{%- endcomment -%}
+{%- if settings.lp_popup_enabled -%}
+<div class="lp-popup" id="lpWelcomePopup" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Welcome offer">
+  <div class="lp-popup__overlay" data-lp-popup-close></div>
+  <div class="lp-popup__card">
+    <button type="button" class="lp-popup__close" data-lp-popup-close aria-label="Close">&times;</button>
+    <p class="lp-popup__eyebrow">{{ settings.lp_popup_eyebrow | default: 'Welcome to Lead & Paw' }}</p>
+
+    <div class="lp-popup__state" data-lp-state="form">
+      <h2 class="lp-popup__heading">{{ settings.lp_popup_heading | default: '10% Off Your First Order' }}</h2>
+      <p class="lp-popup__sub">{{ settings.lp_popup_subtext | default: 'Join for practical dog health tips and early access. Your code arrives instantly.' }}</p>
+      <p class="lp-popup__error" data-lp-error hidden>Please enter a valid email address.</p>
+      <input type="email" class="lp-popup__input" data-lp-email placeholder="Your email address" required autocomplete="email">
+      <button type="button" class="lp-popup__btn" data-lp-submit>{{ settings.lp_popup_button | default: 'Get my 10% off' }}</button>
+      <button type="button" class="lp-popup__dismiss" data-lp-popup-close>No thanks</button>
+    </div>
+    <div class="lp-popup__state" data-lp-state="success" hidden>
+      <h2 class="lp-popup__heading">Welcome aboard.</h2>
+      <p class="lp-popup__sub">{{ settings.lp_popup_success_text | default: "Here's your 10% code — use it at checkout:" }}</p>
+      <button type="button" class="lp-popup__code lp-popup__code--btn" data-lp-copy title="Click to copy">{{ settings.lp_popup_code | default: 'WELCOME10' }}</button>
+      <p class="lp-popup__copy-hint" data-lp-copy-hint>Click the code to copy it</p>
+      <button type="button" class="lp-popup__btn" data-lp-popup-close>Start shopping</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lp-popup { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+  .lp-popup[hidden] { display: none; }
+  .lp-popup__overlay { position: absolute; inset: 0; background: rgba(26, 37, 64, 0.55); }
+  .lp-popup__card {
+    position: relative; background: var(--dentra-navy); color: var(--dentra-cream, #F5F0E8);
+    max-width: 630px; width: calc(100% - 40px); padding: 72px 60px;
+    text-align: center;
+  }
+  .lp-popup__close {
+    position: absolute; top: 14px; right: 20px; background: none; border: none;
+    color: var(--dentra-cream, #F5F0E8); font-size: 2.5rem; line-height: 1; cursor: pointer; opacity: 0.7;
+  }
+  .lp-popup__close:hover { opacity: 1; }
+  .lp-popup__eyebrow {
+    font-family: var(--dentra-ui); font-size: 1.125rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--dentra-sage); margin: 0 0 var(--dentra-space-8);
+  }
+  .lp-popup__heading { font-family: var(--dentra-display); font-size: 2.625rem; font-weight: 600; margin: 0 0 var(--dentra-space-12); color: var(--dentra-cream, #F5F0E8); }
+  .lp-popup__sub { font-family: var(--dentra-body); font-size: 1.375rem; color: #B0B8CA; margin: 0 0 var(--dentra-space-24); line-height: 1.55; }
+  .lp-popup__input {
+    width: 100%; padding: 24px; font-family: var(--dentra-body); font-size: 1.5rem;
+    background: var(--dentra-warm-white); color: var(--dentra-text); border: none; border-radius: 0;
+    margin-bottom: var(--dentra-space-12); box-sizing: border-box;
+  }
+  .lp-popup__input:focus { outline: 2px solid var(--dentra-sage); }
+  .lp-popup__btn {
+    width: 100%; padding: 24px; font-family: var(--dentra-ui); font-size: 1.375rem;
+    font-weight: 600; background: var(--dentra-sage); color: var(--dentra-navy); border: none;
+    border-radius: 0; cursor: pointer;
+  }
+  .lp-popup__btn:hover { background: #8FB093; }
+  .lp-popup__dismiss {
+    display: block; margin: var(--dentra-space-24) auto 0; background: none; border: none;
+    font-family: var(--dentra-body); font-size: 1.1875rem; color: #B0B8CA;
+    text-decoration: underline; cursor: pointer;
+  }
+  .lp-popup__error { font-family: var(--dentra-body); font-size: 1.25rem; color: #E2A9A9; margin: 0 0 var(--dentra-space-8); }
+  .lp-popup__code--btn { background: none; cursor: pointer; transition: background 0.15s ease; }
+  .lp-popup__code--btn:hover { background: rgba(122, 158, 126, 0.12); }
+  .lp-popup__copy-hint {
+    font-family: var(--dentra-body); font-size: 1.125rem; color: #B0B8CA;
+    margin: -12px 0 var(--dentra-space-16);
+  }
+  .lp-popup__code {
+    font-family: var(--dentra-ui); font-weight: 700; font-size: 2.4375rem; letter-spacing: 0.08em;
+    color: var(--dentra-sage); border: 1px dashed var(--dentra-sage);
+    display: inline-block; padding: var(--dentra-space-8) var(--dentra-space-24); margin: 0 0 var(--dentra-space-24);
+  }
+  @media (max-width: 749px) {
+    .lp-popup__card { padding: var(--dentra-space-40) var(--dentra-space-24); }
+    .lp-popup__heading { font-size: 1.875rem; }
+    .lp-popup__sub { font-size: 1.0625rem; }
+    .lp-popup__input, .lp-popup__btn { padding: var(--dentra-space-16); font-size: 1.0625rem; }
+    .lp-popup__code { font-size: 1.75rem; }
+    .lp-popup__eyebrow { font-size: 0.875rem; }
+    .lp-popup__copy-hint, .lp-popup__dismiss { font-size: 0.9375rem; }
+  }
+</style>
+
+<script>
+  (function () {
+    var popup = document.getElementById('lpWelcomePopup');
+    if (!popup) return;
+    var KEY = 'lp_popup_seen';
+
+    function open() { popup.hidden = false; popup.setAttribute('aria-hidden', 'false'); }
+    function close() {
+      popup.hidden = true; popup.setAttribute('aria-hidden', 'true');
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+
+    popup.querySelectorAll('[data-lp-popup-close]').forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    // AJAX signup: no reload, no scroll — swap to success state in place
+    var submitBtn = popup.querySelector('[data-lp-submit]');
+    var emailInput = popup.querySelector('[data-lp-email]');
+    var errorEl = popup.querySelector('[data-lp-error]');
+
+    function showSuccess() {
+      popup.querySelector('[data-lp-state="form"]').hidden = true;
+      popup.querySelector('[data-lp-state="success"]').hidden = false;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+
+    function submit() {
+      var email = (emailInput.value || '').trim();
+      if (!email || email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+        errorEl.hidden = false; return;
+      }
+      errorEl.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'One moment\u2026';
+
+      var body = new URLSearchParams();
+      body.append('form_type', 'customer');
+      body.append('utf8', '\u2713');
+      body.append('contact[email]', email);
+      body.append('contact[tags]', 'newsletter,popup');
+
+      fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html' },
+        body: body.toString()
+      }).then(function (r) {
+        if (r.url && r.url.indexOf('/challenge') > -1) {
+          // Spam challenge — can't complete silently; still show the code (signup may not register)
+          showSuccess(); return;
+        }
+        showSuccess();
+      }).catch(function () { showSuccess(); });
+    }
+
+    submitBtn.addEventListener('click', submit);
+
+    // Click-to-copy on the code
+    var copyBtn = popup.querySelector('[data-lp-copy]');
+    var copyHint = popup.querySelector('[data-lp-copy-hint]');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var code = copyBtn.textContent.trim();
+        function done() {
+          if (copyHint) { copyHint.textContent = 'Copied \u2713'; }
+          setTimeout(function () { if (copyHint) { copyHint.textContent = 'Click the code to copy it'; } }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {
+            var ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta);
+            ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+          });
+        } else {
+          var ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+        }
+      });
+    }
+    emailInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+
+    var seen = null;
+    try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (seen) return;
+    if (window.location.pathname.indexOf('/cart') === 0 || window.location.pathname.indexOf('/checkout') === 0) return;
+
+    setTimeout(open, {{ settings.lp_popup_delay | default: 4 }} * 1000);
+  })();
+</script>
+{%- endif -%}

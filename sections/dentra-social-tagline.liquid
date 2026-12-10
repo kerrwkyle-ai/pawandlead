@@ -1,0 +1,32 @@
+{%- comment -%}
+  Dentra: Social proof tagline — ships DISABLED until real proof exists (honest data rule).
+  Enable in customizer and set real copy when reviews/customer numbers are genuine.
+{%- endcomment -%}
+{% if section.settings.enabled %}
+<section class="dentra-section dentra-section--stone dentra-social-tagline">
+  <div class="dentra-container dentra-social-tagline__inner">
+    <p class="dentra-social-tagline__text">{{ section.settings.tagline }}</p>
+  </div>
+</section>
+
+<style>
+  .dentra-social-tagline { padding: var(--dentra-space-32) 0; }
+  .dentra-social-tagline__inner { text-align: center; }
+  .dentra-social-tagline__text {
+    font-family: var(--dentra-display); font-size: 1.375rem; color: var(--dentra-navy);
+    margin: 0;
+  }
+  @media (max-width: 749px) { .dentra-social-tagline__text { font-size: 1.125rem; } }
+</style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Dentra Social Tagline",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show tagline (only enable with real, verifiable proof)", "default": false },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Trusted by UK pet parents" }
+  ],
+  "presets": [{ "name": "Dentra Social Tagline" }]
+}
+{% endschema %}

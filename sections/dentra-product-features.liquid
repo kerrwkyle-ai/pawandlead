@@ -1,0 +1,163 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-product-features {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-features { padding: 96px 24px; }
+  }
+  .dentra-product-features__inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .dentra-product-features__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-product-features__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-features__title { font-size: 36px; }
+  }
+  .dentra-product-features__grid {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-product-features__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+  .dentra-product-features__card {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .dentra-product-features__card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--dentra-sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .dentra-product-features__card-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--dentra-sage-dark);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dentra-product-features__card-title {
+    font-family: var(--dentra-ui);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 8px;
+  }
+  .dentra-product-features__card-body {
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+</style>
+
+<section class="dentra-product-features" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-product-features__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-product-features__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-product-features__title">{{ section.settings.title }}</h2>
+    <div class="dentra-product-features__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-product-features__card" {{ block.shopify_attributes }}>
+          <div class="dentra-product-features__card-icon">
+            {% case block.settings.icon %}
+              {% when 'check' %}
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              {% when 'heart' %}
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              {% when 'shield' %}
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              {% when 'droplet' %}
+                <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              {% when 'leaf' %}
+                <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/></svg>
+              {% when 'star' %}
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {% when 'paw' %}
+                <svg viewBox="0 0 24 24"><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M12 22c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4z"/></svg>
+            {% endcase %}
+          </div>
+          <div class="dentra-product-features__card-title">{{ block.settings.card_title }}</div>
+          <p class="dentra-product-features__card-body">{{ block.settings.card_body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Features",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Why You'll Love It" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "check", "label": "Checkmark" },
+          { "value": "heart", "label": "Heart" },
+          { "value": "shield", "label": "Shield" },
+          { "value": "droplet", "label": "Droplet" },
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "star", "label": "Star" },
+          { "value": "paw", "label": "Paw" }
+        ], "default": "check" },
+        { "type": "text", "id": "card_title", "label": "Title" },
+        { "type": "textarea", "id": "card_body", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Product Features",
+    "blocks": [
+      { "type": "feature", "settings": { "icon": "check", "card_title": "Gentle Formula", "card_body": "Designed with sensitive skin in mind. No harsh chemicals or artificial fragrances." } },
+      { "type": "feature", "settings": { "icon": "heart", "card_title": "Easy to Use", "card_body": "Quick and simple application that fits into your daily routine without fuss." } },
+      { "type": "feature", "settings": { "icon": "leaf", "card_title": "Natural Ingredients", "card_body": "Formulated with plant-based ingredients that support your dog's natural wellbeing." } }
+    ]
+  }]
+}
+{% endschema %}

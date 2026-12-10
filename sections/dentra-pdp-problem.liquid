@@ -1,0 +1,96 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-problem {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-problem { padding: 96px 24px; }
+  }
+  .dentra-pdp-problem__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-problem__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-problem__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-problem__title { font-size: 36px; }
+  }
+  .dentra-pdp-problem__body {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+  }
+  .dentra-pdp-problem__body p {
+    margin-bottom: 20px;
+  }
+  .dentra-pdp-problem__body p:last-child {
+    margin-bottom: 0;
+  }
+  .dentra-pdp-problem__callout {
+    background-color: var(--dentra-sage-light);
+    border-left: 3px solid var(--dentra-sage);
+    padding: 20px 24px;
+    margin-top: 32px;
+    border-radius: 0 4px 4px 0;
+  }
+  .dentra-pdp-problem__callout p {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-navy);
+    margin: 0;
+    font-style: italic;
+  }
+</style>
+
+<section class="dentra-pdp-problem" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-problem__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-problem__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-problem__title">{{ section.settings.title }}</h2>
+    <div class="dentra-pdp-problem__body">{{ section.settings.body }}</div>
+    {% if section.settings.callout != blank %}
+      <div class="dentra-pdp-problem__callout">
+        <p>{{ section.settings.callout }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Problem",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Hidden Problem" },
+    { "type": "text", "id": "title", "label": "Title", "default": "It Starts at the Gum Line" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Every day, a sticky bacterial layer called biofilm forms along your dog's gum line. Left unchecked, it hardens into tarite — and that's when dental problems begin.</p><p>The challenge? Biofilm forms in the tight crevices where the tooth meets the gum. Most dental products — chews, water additives, even brushing — struggle to reach these spaces consistently.</p>" },
+    { "type": "textarea", "id": "callout", "label": "Callout text", "default": "By the time you notice bad breath, yellow build-up, or your dog dropping food, the biofilm has already been at work for weeks or months." }
+  ],
+  "presets": [{ "name": "PDP Problem" }]
+}
+{% endschema %}

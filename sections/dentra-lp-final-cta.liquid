@@ -1,0 +1,51 @@
+<section class="dentra-lp-final-cta color-{{ section.settings.color_scheme }}">
+  <div class="dentra-lp-container">
+    <h2 class="dentra-lp-final-cta__heading">{{ section.settings.heading }}</h2>
+    <p class="dentra-lp-final-cta__sub">{{ section.settings.subheading }}</p>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link }}" class="dentra-lp-btn dentra-lp-btn--primary">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Final CTA",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Start Protecting Your Dog's Teeth Today"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub-heading",
+      "default": "60ml Dental Spray · Free UK Delivery · 90-Day Money-Back Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Shop Lead & Paw — From £14.99"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Final CTA"
+    }
+  ]
+}
+{% endschema %}

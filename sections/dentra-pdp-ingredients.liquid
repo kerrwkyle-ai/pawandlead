@@ -1,0 +1,133 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-ing {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-ing { padding: 96px 24px; }
+  }
+  .dentra-pdp-ing__inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .dentra-pdp-ing__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-pdp-ing__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-ing__title { font-size: 36px; }
+  }
+  .dentra-pdp-ing__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .dentra-pdp-ing__item {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  @media (min-width: 750px) {
+    .dentra-pdp-ing__item {
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+    }
+  }
+  .dentra-pdp-ing__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .dentra-pdp-ing__item-name {
+    font-family: var(--dentra-ui);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+  }
+  .dentra-pdp-ing__item-desc {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-pdp-ing__note {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    opacity: 0.5;
+    margin-top: 32px;
+    text-align: center;
+  }
+</style>
+
+<section class="dentra-pdp-ing" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-pdp-ing__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-pdp-ing__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h2 class="dentra-pdp-ing__title">{{ section.settings.title }}</h2>
+    <div class="dentra-pdp-ing__list">
+      {% for block in section.blocks %}
+        <div class="dentra-pdp-ing__item" {{ block.shopify_attributes }}>
+          <div class="dentra-pdp-ing__item-name">{{ block.settings.name }}</div>
+          <p class="dentra-pdp-ing__item-desc">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    {% if section.settings.note != blank %}
+      <p class="dentra-pdp-ing__note">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Ingredients",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "stone" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What's Inside" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Active Ingredients" },
+    { "type": "text", "id": "note", "label": "Footer note", "default": "Full ingredients list available on the product packaging. No artificial colours or flavours." }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient name" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Ingredients",
+    "blocks": [
+      { "type": "ingredient", "settings": { "name": "Chlorhexidine", "description": "Widely used in veterinary dentistry. Helps reduce bacteria on contact and is recognised by veterinary professionals as a proven antimicrobial agent for oral hygiene." } },
+      { "type": "ingredient", "settings": { "name": "Aloe Vera Extract", "description": "Known for its soothing properties. Included to support comfort during daily use, particularly for dogs with sensitive gums." } },
+      { "type": "ingredient", "settings": { "name": "Purified Water", "description": "The base carrier that ensures the active ingredients are delivered in a fine mist spray at the right concentration." } }
+    ]
+  }]
+}
+{% endschema %}

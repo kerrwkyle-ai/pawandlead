@@ -1,0 +1,179 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-fail {
+    background-color: var(--dentra-stone);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-fail {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-fail__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-hiw-fail__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-fail__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 32px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-fail__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-fail__intro {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-bottom: 40px;
+  }
+  .dentra-hiw-fail__card {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-fail__card-title {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 12px;
+  }
+  .dentra-hiw-fail__card-body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-hiw-fail__summary {
+    font-family: var(--dentra-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin-top: 32px;
+  }
+</style>
+
+<section class="dentra-hiw-fail">
+  <div class="dentra-hiw-fail__inner">
+    <div class="dentra-hiw-fail__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-fail__title">{{ section.settings.title }}</h2>
+    <p class="dentra-hiw-fail__intro">{{ section.settings.intro }}</p>
+
+    {% for block in section.blocks %}
+      <div class="dentra-hiw-fail__card" {{ block.shopify_attributes }}>
+        <div class="dentra-hiw-fail__card-title">{{ block.settings.card_title }}</div>
+        <p class="dentra-hiw-fail__card-body">{{ block.settings.card_body }}</p>
+      </div>
+    {% endfor %}
+
+    {% if section.settings.summary != blank %}
+      <p class="dentra-hiw-fail__summary">{{ section.settings.summary }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW Why Products Fail",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why Other Products Fall Short"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Delivery Problem No One Talks About"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "Most dental products for dogs are designed around convenience, not effectiveness. They work on the surface — but biofilm doesn't live on the surface. That's the gap."
+    },
+    {
+      "type": "textarea",
+      "id": "summary",
+      "label": "Summary paragraph",
+      "default": "Every one of these products shares the same limitation: they can't deliver active ingredients directly to the gum line, where biofilm actually forms. It's not that they're bad products — they're just solving the wrong part of the problem."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Comparison card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW Why Products Fail",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Dental chews and bones",
+            "card_body": "They work by mechanical abrasion — scraping against the tooth as your dog chews. That can help with surface-level buildup. But the gum line? The tight pockets where biofilm hides? A chew can't reach there. It's like mopping the floor but never cleaning behind the furniture."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Water additives",
+            "card_body": "These dissolve in your dog's water bowl and promise to freshen breath. But the active ingredients are heavily diluted, and the contact time with the teeth is seconds at most — just the time it takes to swallow a mouthful. There's no sustained contact with the gum line where it counts."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Toothbrushing",
+            "card_body": "Brushing is the gold standard — when it happens. But most dogs resist it, most owners struggle with technique, and even a good brushing session rarely reaches below the gum line consistently. Studies show that owner-performed brushing often misses the areas that matter most."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Breath fresheners and dental wipes",
+            "card_body": "These address the symptom — bad breath — without touching the cause. Fresh breath with untreated biofilm underneath is cosmetic, not care. It can actually delay real action because it masks the warning signs."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

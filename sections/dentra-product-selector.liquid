@@ -1,0 +1,126 @@
+{%- comment -%}
+  Lead & Paw Product Selector
+  Three clickable cards that anchor-link to product sections below.
+{%- endcomment -%}
+
+<section class="dentra-section dentra-section--warm">
+  <div class="dentra-container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dentra-h1 dentra-text-center" style="margin-bottom: var(--dentra-space-48);">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="dentra-selector">
+      {%- for block in section.blocks -%}
+        <a href="#{{ block.settings.anchor }}" class="dentra-selector__card" {{ block.shopify_attributes }}>
+          <div class="dentra-selector__icon">{{ block.settings.icon }}</div>
+          <h3 class="dentra-h3">{{ block.settings.title }}</h3>
+          <p class="dentra-selector__desc">{{ block.settings.subtitle }}</p>
+          <span class="dentra-selector__link">Learn more ↓</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .dentra-selector {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--dentra-space-16, 1rem);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .dentra-selector__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--dentra-space-32, 2rem) var(--dentra-space-24, 1.5rem);
+    background: var(--dentra-stone, #F3F0EB);
+    text-decoration: none;
+    color: inherit;
+    transition: background 200ms ease;
+    cursor: pointer;
+  }
+  .dentra-selector__card:hover {
+    background: var(--dentra-sage-light, #EAF0EC);
+  }
+  .dentra-selector__icon {
+    font-size: 2rem;
+    margin-bottom: var(--dentra-space-12, 0.75rem);
+    line-height: 1;
+  }
+  .dentra-selector__card .dentra-h3 {
+    margin-bottom: var(--dentra-space-8, 0.5rem);
+  }
+  .dentra-selector__desc {
+    font-family: var(--dentra-body, 'Inter', sans-serif);
+    font-size: 0.875rem;
+    color: var(--dentra-text-body, #3D4553);
+    line-height: 1.5;
+    margin-bottom: var(--dentra-space-12, 0.75rem);
+    max-width: 260px;
+  }
+  .dentra-selector__link {
+    font-family: var(--dentra-ui, 'Inter', sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dentra-sage-dark, #5E826A);
+  }
+  @media (min-width: 750px) {
+    .dentra-selector {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--dentra-space-24, 1.5rem);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Selector",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose a Product"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon/emoji",
+          "default": "🦷"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Dental Spray"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Short description"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor ID",
+          "default": "dental-spray"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Selector"
+    }
+  ]
+}
+{% endschema %}

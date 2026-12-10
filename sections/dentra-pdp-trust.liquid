@@ -1,0 +1,117 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-pdp-trust {
+    padding: 48px 24px;
+    background-color: var(--dentra-warm-white);
+    border-top: 1px solid var(--dentra-border);
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-pdp-trust__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+  .dentra-pdp-trust__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dentra-pdp-trust__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--dentra-sage-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dentra-pdp-trust__icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--dentra-sage-dark);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dentra-pdp-trust__text {
+    font-family: var(--dentra-ui);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+  }
+  .dentra-pdp-trust__sub {
+    font-family: var(--dentra-body);
+    font-size: 12px;
+    color: var(--dentra-deep);
+    opacity: 0.6;
+    margin-top: 2px;
+  }
+</style>
+
+<section class="dentra-pdp-trust">
+  <div class="dentra-pdp-trust__inner">
+    {% for block in section.blocks %}
+      <div class="dentra-pdp-trust__item" {{ block.shopify_attributes }}>
+        <div class="dentra-pdp-trust__icon">
+          {% case block.settings.icon %}
+            {% when 'shield' %}
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            {% when 'truck' %}
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            {% when 'check' %}
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            {% when 'heart' %}
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            {% when 'refresh' %}
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          {% endcase %}
+        </div>
+        <div>
+          <div class="dentra-pdp-trust__text">{{ block.settings.text }}</div>
+          {% if block.settings.subtext != blank %}
+            <div class="dentra-pdp-trust__sub">{{ block.settings.subtext }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP Trust Bar",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "shield", "label": "Shield" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "check", "label": "Checkmark" },
+          { "value": "heart", "label": "Heart" },
+          { "value": "refresh", "label": "Refresh" }
+        ], "default": "check" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "subtext", "label": "Subtext" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "PDP Trust Bar",
+    "blocks": [
+      { "type": "item", "settings": { "icon": "truck", "text": "Free UK Delivery", "subtext": "7–10 working days" } },
+      { "type": "item", "settings": { "icon": "refresh", "text": "30-Day Guarantee", "subtext": "Full refund, no questions" } },
+      { "type": "item", "settings": { "icon": "heart", "text": "Vet-Friendly Formula", "subtext": "Safe for daily use" } },
+      { "type": "item", "settings": { "icon": "shield", "text": "Secure Checkout", "subtext": "SSL encrypted" } }
+    ]
+  }]
+}
+{% endschema %}

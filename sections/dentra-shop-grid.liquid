@@ -1,0 +1,101 @@
+{%- comment -%}
+  Lead & Paw — Shop Grid
+  Custom collection page. Products are grouped with editable group labels
+  and taglines via blocks. If no product blocks are added, falls back to
+  every product in the current collection. Consumes dentra tokens only.
+{%- endcomment -%}
+
+{%- assign bg_class = 'dentra-section--warm' -%}
+{%- if section.settings.background == 'stone' -%}{%- assign bg_class = 'dentra-section--stone' -%}{%- endif -%}
+
+{%- assign has_products = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'product' and block.settings.product != blank -%}{%- assign has_products = true -%}{%- endif -%}
+{%- endfor -%}
+
+<section class="dentra-section {{ bg_class }} dentra-shop">
+  <div class="dentra-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="dentra-eyebrow dentra-text-center">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="dentra-h1 dentra-text-center">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="dentra-body-l dentra-text-center dentra-shop__intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+
+    {%- if has_products -%}
+      {%- assign grid_open = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          {%- if grid_open -%}</div>{%- assign grid_open = false -%}{%- endif -%}
+          <div class="dentra-shop__group" {{ block.shopify_attributes }}>
+            <h2 class="dentra-h3 dentra-shop__group-title">{{ block.settings.label }}</h2>
+            {%- if block.settings.note != blank -%}<p class="dentra-body-s dentra-shop__group-note">{{ block.settings.note }}</p>{%- endif -%}
+          </div>
+        {%- elsif block.type == 'product' and block.settings.product != blank -%}
+          {%- unless grid_open -%}<div class="dentra-shop__grid">{%- assign grid_open = true -%}{%- endunless -%}
+          {%- assign p = block.settings.product -%}
+          {%- render 'dentra-shop-card', product: p, tagline: block.settings.tagline, badge: block.settings.badge, attrs: block.shopify_attributes -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if grid_open -%}</div>{%- endif -%}
+    {%- else -%}
+      <div class="dentra-shop__grid">
+        {%- for p in collection.products -%}
+          {%- render 'dentra-shop-card', product: p, tagline: '', badge: '' -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .dentra-shop__intro { max-width: 40rem; margin: var(--dentra-space-16, 1rem) auto var(--dentra-space-48, 3rem); }
+  .dentra-shop__group { margin: var(--dentra-space-48, 3rem) 0 var(--dentra-space-24, 1.5rem); padding-bottom: var(--dentra-space-12, .75rem); border-bottom: 1px solid var(--dentra-border, #E0DBD4); }
+  .dentra-shop__group:first-of-type { margin-top: 0; }
+  .dentra-shop__group-title { margin: 0; }
+  .dentra-shop__group-note { margin: var(--dentra-space-8, .5rem) 0 0; color: var(--dentra-text-secondary, #4A5266); }
+  .dentra-shop__grid { display: grid; grid-template-columns: 1fr; gap: var(--dentra-space-24, 1.5rem); }
+  @media (min-width: 640px) { .dentra-shop__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 990px) { .dentra-shop__grid { grid-template-columns: repeat(3, 1fr); gap: var(--dentra-space-32, 2rem); } }
+
+  .dentra-shop-card { background: var(--dentra-warm-white, #FDFAF6); border: 1px solid var(--dentra-border, #E0DBD4); display: flex; flex-direction: column; overflow: hidden; }
+  .dentra-shop-card__link { text-decoration: none; color: inherit; display: block; flex: 1; }
+  .dentra-shop-card__media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--dentra-stone, #F3F0EB); }
+  .dentra-shop-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+  .dentra-shop-card__link:hover .dentra-shop-card__img { transform: scale(1.03); }
+  .dentra-shop-card__placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: var(--dentra-space-16, 1rem); text-align: center; }
+  .dentra-shop-card__badge { position: absolute; top: var(--dentra-space-12, .75rem); left: var(--dentra-space-12, .75rem); background: var(--dentra-sage, #7A9E7E); color: var(--dentra-warm-white, #FDFAF6); font-family: var(--dentra-ui, 'Inter', sans-serif); font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .625rem; }
+  .dentra-shop-card__info { padding: var(--dentra-space-24, 1.5rem) var(--dentra-space-24, 1.5rem) var(--dentra-space-16, 1rem); }
+  .dentra-shop-card__info .dentra-h3 { margin: 0 0 var(--dentra-space-8, .5rem); }
+  .dentra-shop-card__tagline { margin: 0 0 var(--dentra-space-12, .75rem); color: var(--dentra-text-secondary, #4A5266); }
+  .dentra-shop-card__price { font-family: var(--dentra-ui, 'Inter', sans-serif); font-weight: 600; color: var(--dentra-navy, #1A2540); margin: 0; }
+  .dentra-shop-card__price small { font-weight: 400; color: var(--dentra-text-secondary, #4A5266); }
+  .dentra-shop-card .dentra-btn { margin: 0 var(--dentra-space-24, 1.5rem) var(--dentra-space-24, 1.5rem); width: auto; text-align: center; }
+</style>
+
+{% schema %}
+{
+  "name": "Lead & Paw — Shop Grid",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [ { "value": "warm", "label": "Warm" }, { "value": "stone", "label": "Stone" } ], "default": "warm" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE LEAD & PAW RANGE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everyday Care, Done Properly" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Simple daily products for the parts of your dog that take the most wear — teeth, ears, skin, paws and the walk itself." }
+  ],
+  "blocks": [
+    { "type": "group", "name": "Group heading", "settings": [
+      { "type": "text", "id": "label", "label": "Group label", "default": "Health" },
+      { "type": "text", "id": "note", "label": "Note (optional)" }
+    ] },
+    { "type": "product", "name": "Product card", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "text", "id": "tagline", "label": "One-line promise" },
+      { "type": "text", "id": "badge", "label": "Badge (optional)" }
+    ] }
+  ],
+  "presets": [ { "name": "Lead & Paw — Shop Grid" } ]
+}
+{% endschema %}

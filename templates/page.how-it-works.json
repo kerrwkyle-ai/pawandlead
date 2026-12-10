@@ -1,0 +1,362 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "THE LEAD & PAW APPROACH",
+        "title": "Most Dental Products Miss the Real Problem",
+        "body": "<p>Every Lead & Paw product is designed around a simple principle: understand the problem properly, and the right solution becomes obvious.</p>"
+      }
+    },
+    "selector": {
+      "type": "dentra-product-selector",
+      "blocks": {
+        "pick1": {
+          "type": "product",
+          "settings": {
+            "icon": "🦷",
+            "title": "Dental Spray",
+            "subtitle": "Teeth & gum care. Targets the biofilm other products miss.",
+            "anchor": "dental-spray"
+          }
+        },
+        "pick2": {
+          "type": "product",
+          "settings": {
+            "icon": "👂",
+            "title": "Ear Cleaner",
+            "subtitle": "Ear canal care. Reaches where wipes and cotton buds can't.",
+            "anchor": "ear-cleaner"
+          }
+        },
+        "pick3": {
+          "type": "product",
+          "settings": {
+            "icon": "🐾",
+            "title": "Skin Spray",
+            "subtitle": "Skin & coat care. Absorbs before they can lick it off.",
+            "anchor": "skin-spray"
+          }
+        }
+      },
+      "block_order": [
+        "pick1",
+        "pick2",
+        "pick3"
+      ],
+      "settings": {
+        "heading": "Choose a Product"
+      }
+    },
+    "dental_intro": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "PRODUCT 1",
+        "title": "Most Dental Products Miss the Real Problem",
+        "body": ""
+      }
+    },
+    "dental_problem": {
+      "type": "dentra-longform",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "",
+        "title": "",
+        "body": "<p>80% of dogs over 3 show signs of dental disease. Bad breath isn't food — it's volatile sulphur compounds produced by bacteria metabolising protein in an uncontrolled oral environment.</p><p>The bacteria responsible don't float freely. They live inside a biofilm — a structured community cemented to the tooth surface inside a protective matrix. Most dental products address what's outside this shield. They kill bacteria in the saliva, the breath freshens for 30 minutes, then the biofilm repopulates.</p>"
+      }
+    },
+    "dental_solution": {
+      "type": "dentra-hp-split",
+      "settings": {
+        "background": "stone",
+        "image_position": "right",
+        "image": "shopify://shop_images/hf_20260902_180918_99b2e892-82d7-4adf-b6f2-db492e209719.png",
+        "image_alt": "Dental spray being applied to dog teeth",
+        "eyebrow": "HOW IT WORKS",
+        "heading": "Direct Contact. Not Diluted Hope.",
+        "body": "<p>Lead & Paw Dental Spray is applied directly to the teeth and gum line — the exact location where biofilm forms and periodontal disease begins.</p><p>No dilution across a water bowl. No reliance on your dog choosing to drink. Two sprays per side, twice a day. Ten seconds.</p>",
+        "citation": "",
+        "cta_label": "Shop Dental Spray — £14.99",
+        "cta_link": "/products/dentra-dental-spray"
+      }
+    },
+    "dental_steps": {
+      "type": "dentra-hp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "background": "warm",
+        "eyebrow": "HOW TO USE",
+        "title": "Three Steps. Ten Seconds. Done."
+      }
+    },
+    "ear_intro": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "PRODUCT 2",
+        "title": "Most Dental Products Miss the Real Problem",
+        "body": ""
+      }
+    },
+    "ear_problem": {
+      "type": "dentra-longform",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "",
+        "title": "",
+        "body": "<p>Your dog's ear canal isn't a straight tube. It's an L-shaped channel that drops vertically then turns sharply horizontal towards the eardrum. That shape traps moisture, warmth, and debris — the perfect environment for bacteria and yeast.</p><p>Cotton buds push debris deeper. Wipes clean only the outer flap. Neither reaches the horizontal section where problems actually start. That's why ear problems are cyclical — the anatomy that caused the problem doesn't change between treatments.</p>"
+      }
+    },
+    "ear_solution": {
+      "type": "dentra-hp-split",
+      "settings": {
+        "background": "warm",
+        "image_position": "right",
+        "image": "shopify://shop_images/hf_20260830_193123_1aaa94c9-cf53-47a4-a7cf-fa5f79d811a7_1.png",
+        "image_alt": "Ear cleaner being applied to dog ear",
+        "eyebrow": "HOW IT WORKS",
+        "heading": "A Liquid That Reaches the Full Canal.",
+        "body": "<p>Lead & Paw Ear Cleaner is a liquid solution. You apply it directly into the ear canal, massage the base of the ear for 30 seconds, and let your dog shake.</p><p>The liquid travels the full length of the L-shaped canal, loosening trapped debris, dissolving excess wax, and reaching the horizontal section where problems begin.</p>",
+        "citation": "",
+        "cta_label": "Shop Ear Cleaner — £14.99",
+        "cta_link": "/products/lead-paw-ear-cleaner"
+      }
+    },
+    "ear_steps": {
+      "type": "dentra-hp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "background": "stone",
+        "eyebrow": "HOW TO USE",
+        "title": "Three Steps. Ten Seconds. Done."
+      }
+    },
+    "skin_intro": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "PRODUCT 3",
+        "title": "Most Dental Products Miss the Real Problem",
+        "body": ""
+      }
+    },
+    "skin_problem": {
+      "type": "dentra-longform",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "",
+        "title": "",
+        "body": "<p>Itchy skin is the most common reason dogs visit the vet in the UK. The cycle is self-reinforcing: irritated skin triggers scratching, scratching damages the skin barrier, damaged skin becomes more vulnerable to bacteria and allergens, which triggers more scratching.</p><p>Creams get licked off before they absorb. Tablets work systemically but don't address the skin surface. Medicated shampoos help on bath day but you can't bathe your dog every day. The gap is daily, targeted care that stays on the skin long enough to work.</p>"
+      }
+    },
+    "skin_solution": {
+      "type": "dentra-hp-split",
+      "settings": {
+        "background": "stone",
+        "image_position": "right",
+        "image": "shopify://shop_images/hf_20260830_193123_69b1b822-a78c-491e-ba5e-d6f5205427fb_1.png",
+        "image_alt": "Skin spray being applied to dog",
+        "eyebrow": "HOW IT WORKS",
+        "heading": "A Spray That Absorbs Before They Lick.",
+        "body": "<p>Lead & Paw Skin Soothing Spray is a fine mist that absorbs into the skin within seconds — before your dog can lick it off.</p><p>It reaches the skin surface directly, soothing irritation and supporting barrier repair at the exact location where the damage is occurring. Use as needed on hot spots, dry patches, and redness.</p>",
+        "citation": "",
+        "cta_label": "Shop Skin Spray — £14.99",
+        "cta_link": "/products/lead-paw-skin-soothing-spray"
+      }
+    },
+    "skin_steps": {
+      "type": "dentra-hp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "step_title": "",
+            "step_body": ""
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "background": "warm",
+        "eyebrow": "HOW TO USE",
+        "title": "Three Steps. Ten Seconds. Done."
+      }
+    },
+    "honest": {
+      "type": "dentra-longform",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "",
+        "title": "",
+        "body": "<p>We believe in being straightforward.</p><p>Our dental spray does not remove hardened tartar. Our ear cleaner does not treat active ear infections. Our skin spray does not cure allergies or eliminate parasites.</p><p>These are daily maintenance products — they support ongoing care between vet visits. If your pet has an active condition, always consult your vet first.</p><p>What our products do is address the daily cycles that cause problems to accumulate: the biofilm that forms fresh plaque every 24 hours, the moisture that builds in the ear canal between cleanings, the barrier damage that worsens with every scratch.</p><p>Consistent daily care. That's what makes the difference.</p>"
+      }
+    },
+    "range": {
+      "type": "dentra-hp-products",
+      "blocks": {
+        "r1": {
+          "type": "product",
+          "settings": {
+            "title": "Paw Balm",
+            "subtitle": "For cracked pads and dry noses. Rubs in, stays put, no greasy paw prints.",
+            "price": "From £12.99",
+            "badge": "New",
+            "cta_label": "Shop Paw Balm",
+            "link": "/products/lead-paw-paw-balm"
+          }
+        },
+        "r2": {
+          "type": "product",
+          "settings": {
+            "title": "Pet Wipes",
+            "subtitle": "For paws, folds and muddy legs between baths. 100 wipes per pack.",
+            "price": "From £14.99",
+            "badge": "New",
+            "cta_label": "Shop Pet Wipes",
+            "link": "/products/lead-paw-pet-wipes"
+          }
+        },
+        "r3": {
+          "type": "product",
+          "settings": {
+            "title": "Hands-Free Walking Set",
+            "subtitle": "Waist belt, bungee lead and bag. For when the walk is the routine.",
+            "price": "£24.99",
+            "badge": "New",
+            "cta_label": "Shop Walking Set",
+            "link": "/products/lead-paw-hands-free-walking-set"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "background": "stone",
+        "eyebrow": "THE REST OF THE RANGE",
+        "heading": "Same Approach. Different Jobs."
+      }
+    },
+    "cta": {
+      "type": "dentra-cta",
+      "settings": {
+        "background": "navy",
+        "heading": "Find the Right Product for Your Dog",
+        "subheading": "Free UK Delivery · 90-Day Money-Back Guarantee on Everything",
+        "cta_label": "Shop All Products",
+        "cta_link": "/collections/all"
+      }
+    },
+    "disclaimer": {
+      "type": "dentra-disclaimer",
+      "settings": {
+        "text": "This product is not intended to diagnose, treat, cure, or prevent any disease. The information provided is for general informational purposes only and is not a substitute for professional veterinary advice. Always consult your veterinarian before starting any new dental care routine for your pet. Individual results may vary."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "selector",
+    "dental_intro",
+    "dental_problem",
+    "dental_solution",
+    "dental_steps",
+    "ear_intro",
+    "ear_problem",
+    "ear_solution",
+    "ear_steps",
+    "skin_intro",
+    "skin_problem",
+    "skin_solution",
+    "skin_steps",
+    "honest",
+    "range",
+    "cta",
+    "disclaimer"
+  ]
+}

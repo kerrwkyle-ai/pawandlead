@@ -1,0 +1,163 @@
+{{ 'dentra-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'dentra-lp-carousel.js' | asset_url }}" defer="defer"></script>
+
+<section class="dentra-lp-hero color-{{ section.settings.color_scheme }}" id="dentra-hero">
+  <div class="dentra-lp-hero__inner">
+    {%- comment -%}MEDIA CAROUSEL — each slide has a specific persuasion job{%- endcomment -%}
+    <div class="dentra-lp-hero__media">
+      <div class="dentra-lp-carousel" data-carousel>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' -%}
+            <div class="dentra-lp-carousel__slide {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.alt_text, class: 'dentra-lp-carousel__img' }}
+              {%- else -%}
+                <div class="dentra-lp-carousel__placeholder">
+                  <span class="dentra-lp-carousel__placeholder-label">{{ block.settings.alt_text | default: 'Image placeholder' }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="dentra-lp-carousel__dots">
+        {%- assign slide_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' -%}
+            <button class="dentra-lp-carousel__dot {% if forloop.first %}is-active{% endif %}" data-dot="{{ slide_count }}" aria-label="Slide {{ slide_count | plus: 1 }}"></button>
+            {%- assign slide_count = slide_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%}COPY BLOCK — headline, sub-headline, benefit bullets{%- endcomment -%}
+    <div class="dentra-lp-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dentra-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 class="dentra-lp-hero__headline">{{ section.settings.headline }}</h1>
+
+      {%- if section.settings.subheadline != blank -%}
+        <p class="dentra-lp-hero__subheadline">{{ section.settings.subheadline }}</p>
+      {%- endif -%}
+
+      {%- comment -%}Benefit bullets — pulled from research doc, not generic{%- endcomment -%}
+      <ul class="dentra-lp-hero__bullets">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'bullet' -%}
+            <li class="dentra-lp-hero__bullet" {{ block.shopify_attributes }}>
+              <svg class="dentra-lp-hero__bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              {{ block.settings.text }}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link }}" class="dentra-lp-btn dentra-lp-btn--primary">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+
+      {%- if section.settings.trust_line != blank -%}
+        <p class="dentra-lp-hero__trust">{{ section.settings.trust_line }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Hero",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "DAILY DENTAL DEFENCE FOR DOGS"
+    },
+    {
+      "type": "textarea",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Many Owners Report Fresher Breath in 7 Days — with the Dental Spray That Reaches Where Chews and Water Additives Can't"
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Sub-headline",
+      "default": "Without brushing. Without water bowl additives that fade in 30 minutes. Without a £400 vet bill."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Shop Lead & Paw — From £14.99"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "text",
+      "id": "trust_line",
+      "label": "Trust line below CTA",
+      "default": "✓ Free UK Delivery · ✓ 90-Day Money-Back Guarantee · ✓ Dispatched in 1–3 business days"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Carousel slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text / slide purpose",
+          "info": "Describes the slide's persuasion job for future editors"
+        }
+      ]
+    },
+    {
+      "type": "bullet",
+      "name": "Benefit bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Hero",
+      "blocks": [
+        { "type": "slide", "settings": { "alt_text": "Hero — clean product shot, spray bottle on plain surface" } },
+        { "type": "slide", "settings": { "alt_text": "Transformation — before/after teeth or strongest visual proof" } },
+        { "type": "slide", "settings": { "alt_text": "Objection handler — 'results in 7 days' visual for does-it-work objection" } },
+        { "type": "slide", "settings": { "alt_text": "Comparison — spray vs chews vs water additive benefit graphic" } },
+        { "type": "slide", "settings": { "alt_text": "Risk reversal — 90-day guarantee visual" } },
+        { "type": "slide", "settings": { "alt_text": "Social proof — review collage or testimonial grid" } },
+        { "type": "bullet", "settings": { "text": "Targets the invisible biofilm on teeth and gum line — where disease starts" } },
+        { "type": "bullet", "settings": { "text": "No brushing, no wrestling — 2 sprays per side, twice a day, 10 seconds" } },
+        { "type": "bullet", "settings": { "text": "80% of dogs over 3 have dental disease — prevention costs a fraction of a vet bill" } },
+        { "type": "bullet", "settings": { "text": "60ml bottle lasts 4–6 weeks of daily use" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

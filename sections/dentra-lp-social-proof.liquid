@@ -1,0 +1,130 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-lp-social {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-social { padding: 96px 24px; }
+  }
+  .dentra-lp-social__inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .dentra-lp-social__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-lp-social__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-social__title { font-size: 36px; }
+  }
+  .dentra-lp-social__grid {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-social__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .dentra-lp-social__card {
+    background: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    padding: 32px 24px;
+  }
+  .dentra-lp-social__stars {
+    color: var(--dentra-sage);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .dentra-lp-social__quote {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .dentra-lp-social__author {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dentra-navy);
+  }
+  .dentra-lp-social__detail {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    color: rgba(17, 24, 39, 0.5);
+  }
+</style>
+
+{%- comment -%}
+  This section ships HIDDEN until real verified reviews exist.
+  Toggle visibility in the Shopify customizer.
+{%- endcomment -%}
+
+<section class="dentra-lp-social" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-lp-social__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-lp-social__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-lp-social__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="dentra-lp-social__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-lp-social__card" {{ block.shopify_attributes }}>
+          <div class="dentra-lp-social__stars">★★★★★</div>
+          <p class="dentra-lp-social__quote">"{{ block.settings.quote }}"</p>
+          <div class="dentra-lp-social__author">{{ block.settings.author }}</div>
+          {% if block.settings.detail != blank %}
+            <div class="dentra-lp-social__detail">{{ block.settings.detail }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Social Proof",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "author", "label": "Author name" },
+        { "type": "text", "id": "detail", "label": "Detail (e.g. dog breed)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "LP Social Proof" }]
+}
+{% endschema %}

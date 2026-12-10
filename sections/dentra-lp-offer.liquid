@@ -1,0 +1,179 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-lp-offer {
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-offer { padding: 96px 24px; }
+  }
+  .dentra-lp-offer__inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .dentra-lp-offer__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .dentra-lp-offer__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-offer__title { font-size: 36px; }
+  }
+  .dentra-lp-offer__grid {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 750px) {
+    .dentra-lp-offer__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .dentra-lp-offer__card {
+    border: 1px solid var(--dentra-border);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    background: var(--dentra-warm-white);
+    transition: border-color 0.2s ease;
+  }
+  .dentra-lp-offer__card--featured {
+    border-color: var(--dentra-sage);
+    border-width: 2px;
+  }
+  .dentra-lp-offer__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dentra-sage);
+    color: var(--dentra-warm-white);
+    font-family: var(--dentra-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    white-space: nowrap;
+  }
+  .dentra-lp-offer__quantity {
+    font-family: var(--dentra-display);
+    font-size: 24px;
+    color: var(--dentra-navy);
+    margin-bottom: 8px;
+  }
+  .dentra-lp-offer__price {
+    font-family: var(--dentra-ui);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dentra-navy);
+    margin-bottom: 4px;
+  }
+  .dentra-lp-offer__per-unit {
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-lp-offer__saving {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 20px;
+  }
+  .dentra-lp-offer__card .dentra-btn {
+    width: 100%;
+  }
+  .dentra-lp-offer__note {
+    text-align: center;
+    margin-top: 24px;
+    font-family: var(--dentra-body);
+    font-size: 14px;
+    color: rgba(17, 24, 39, 0.5);
+  }
+</style>
+
+<section class="dentra-lp-offer" style="background-color: var(--dentra-{{ section.settings.background }});">
+  <div class="dentra-lp-offer__inner">
+    {% if section.settings.eyebrow != blank %}
+      <div class="dentra-lp-offer__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    {% if section.settings.title != blank %}
+      <h2 class="dentra-lp-offer__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="dentra-lp-offer__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-lp-offer__card {% if block.settings.featured %}dentra-lp-offer__card--featured{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.badge != blank %}
+            <div class="dentra-lp-offer__badge">{{ block.settings.badge }}</div>
+          {% endif %}
+          <div class="dentra-lp-offer__quantity">{{ block.settings.quantity_label }}</div>
+          <div class="dentra-lp-offer__price">{{ block.settings.price }}</div>
+          {% if block.settings.per_unit != blank %}
+            <div class="dentra-lp-offer__per-unit">{{ block.settings.per_unit }}</div>
+          {% endif %}
+          {% if block.settings.saving != blank %}
+            <div class="dentra-lp-offer__saving">{{ block.settings.saving }}</div>
+          {% endif %}
+          {% render 'dentra-button', label: block.settings.button_label, url: block.settings.button_url, style: block.settings.button_style %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.note != blank %}
+      <p class="dentra-lp-offer__note">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LP Quantity Offer",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "options": [
+      { "value": "warm-white", "label": "Warm white" },
+      { "value": "stone", "label": "Stone" }
+    ], "default": "warm-white" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "note", "label": "Note below cards" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Pricing Tier",
+      "settings": [
+        { "type": "text", "id": "quantity_label", "label": "Quantity label", "default": "1 Bottle" },
+        { "type": "text", "id": "price", "label": "Price", "default": "£17.99" },
+        { "type": "text", "id": "per_unit", "label": "Per-unit price" },
+        { "type": "text", "id": "saving", "label": "Saving text" },
+        { "type": "text", "id": "badge", "label": "Badge text" },
+        { "type": "checkbox", "id": "featured", "label": "Featured tier", "default": false },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to Cart" },
+        { "type": "url", "id": "button_url", "label": "Button URL" },
+        { "type": "select", "id": "button_style", "label": "Button style", "options": [
+          { "value": "primary", "label": "Primary" },
+          { "value": "outline", "label": "Outline" },
+          { "value": "accent", "label": "Accent" }
+        ], "default": "outline" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Quantity Offer" }]
+}
+{% endschema %}

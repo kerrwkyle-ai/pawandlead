@@ -1,0 +1,83 @@
+{% if false %}
+  {%- comment -%}
+  Lead & Paw — Cart Cross-sell
+  Shows the other products (not already in cart) with a strikethrough
+  regular price and the bundle price. Pairs with a Shopify automatic
+  "Buy X Get Y" discount so the lower price is actually applied at checkout.
+
+  Handles come from settings.lp_crosssell_handles (comma-separated) so they
+  can be edited in the theme customizer. Discount % from settings.lp_crosssell_pct.
+{%- endcomment -%}
+
+{%- liquid
+  assign pct = settings.lp_crosssell_pct | default: 15
+  assign handles_raw = settings.lp_crosssell_handles | default: 'dentra-dental-spray,lead-paw-ear-cleaner,lead-paw-skin-soothing-spray,lead-paw-paw-balm,lead-paw-hands-free-walking-set,lead-paw-pet-wipes'
+  assign handles = handles_raw | split: ','
+  assign in_cart = ''
+  for item in cart.items
+    assign in_cart = in_cart | append: item.product.handle | append: ','
+  endfor
+  assign show_count = 0
+  for h in handles
+    assign handle = h | strip
+    assign product = all_products[handle]
+    if product == blank
+      continue
+    endif
+    unless in_cart contains handle
+      assign show_count = show_count | plus: 1
+    endunless
+  endfor
+-%}
+
+{%- if cart.item_count > 0 and show_count > 0 -%}
+  <div class="lp-crosssell" data-lp-crosssell>
+    <div class="lp-crosssell__head">
+      <p class="lp-crosssell__eyebrow">Add to your order &amp; save {{ pct }}%</p>
+      <p class="lp-crosssell__sub">Bundle discount applies automatically at checkout</p>
+    </div>
+
+    <div class="lp-crosssell__list">
+      {%- for h in handles -%}
+        {%- liquid
+          assign handle = h | strip
+          assign product = all_products[handle]
+          if product == blank
+            continue
+          endif
+          if in_cart contains handle
+            continue
+          endif
+          assign variant = product.selected_or_first_available_variant
+          assign reg = variant.price
+          assign disc = reg | times: pct | divided_by: 100
+          assign bundle = reg | minus: disc
+        -%}
+        <div class="lp-crosssell__item">
+          <a class="lp-crosssell__img" href="{{ product.url }}">
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', alt: product.title }}
+            {%- endif -%}
+          </a>
+          <div class="lp-crosssell__body">
+            <p class="lp-crosssell__title">{{ product.title | remove: 'Lead & Paw ' }}</p>
+            <p class="lp-crosssell__prices">
+              <span class="lp-crosssell__bundle">{{ bundle | money }}</span>
+              <span class="lp-crosssell__reg">{{ reg | money }}</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            class="lp-crosssell__add"
+            data-lp-add="{{ variant.id }}"
+            aria-label="Add {{ product.title }} to cart"
+          >
+            <span class="lp-crosssell__add-text">Add</span>
+            <span class="lp-crosssell__add-loading" hidden>…</span>
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+{% endif %}

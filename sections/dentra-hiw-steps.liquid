@@ -1,0 +1,183 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-hiw-steps {
+    background-color: var(--dentra-stone);
+    padding: 64px 24px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-steps {
+      padding: 96px 24px;
+    }
+  }
+  .dentra-hiw-steps__inner {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .dentra-hiw-steps__eyebrow {
+    font-family: var(--dentra-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-steps__title {
+    font-family: var(--dentra-display);
+    font-size: 30px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 48px;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-steps__title {
+      font-size: 40px;
+    }
+  }
+  .dentra-hiw-steps__grid {
+    display: grid;
+    gap: 32px;
+    text-align: left;
+  }
+  @media (min-width: 750px) {
+    .dentra-hiw-steps__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+  }
+  .dentra-hiw-step {
+    background-color: var(--dentra-warm-white);
+    border: 1px solid var(--dentra-border);
+    border-radius: 4px;
+    padding: 32px 24px;
+  }
+  .dentra-hiw-step__number {
+    font-family: var(--dentra-display);
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--dentra-sage);
+    margin-bottom: 16px;
+  }
+  .dentra-hiw-step__title {
+    font-family: var(--dentra-body);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dentra-navy);
+    margin-bottom: 12px;
+  }
+  .dentra-hiw-step__body {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    margin: 0;
+  }
+  .dentra-hiw-steps__note {
+    font-family: var(--dentra-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    opacity: 0.7;
+    margin-top: 32px;
+    text-align: center;
+    font-style: italic;
+  }
+</style>
+
+<section class="dentra-hiw-steps">
+  <div class="dentra-hiw-steps__inner">
+    <div class="dentra-hiw-steps__eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="dentra-hiw-steps__title">{{ section.settings.title }}</h2>
+
+    <div class="dentra-hiw-steps__grid">
+      {% for block in section.blocks %}
+        <div class="dentra-hiw-step" {{ block.shopify_attributes }}>
+          <div class="dentra-hiw-step__number">{{ forloop.index }}</div>
+          <div class="dentra-hiw-step__title">{{ block.settings.step_title }}</div>
+          <p class="dentra-hiw-step__body">{{ block.settings.step_body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.note != blank %}
+      <p class="dentra-hiw-steps__note">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HIW Steps",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How to Use It"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Three Steps. Ten Seconds. Done."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note below steps",
+      "default": "Most dogs accept the spray within a few days. If your dog is unsure at first, start with a single spray and let them get used to the taste."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step title"
+        },
+        {
+          "type": "textarea",
+          "id": "step_body",
+          "label": "Step description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HIW Steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Lift the lip",
+            "step_body": "Gently lift your dog's lip to expose the teeth and gum line. No need to open their mouth."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Spray along the gum line",
+            "step_body": "2–3 sprays on each side of the mouth, aimed at the gum line where the teeth meet the gums. The spray does the rest."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Let it work",
+            "step_body": "No rinsing, no wiping. The formula stays in contact with the gum line and continues working after application. Avoid food and water for 30 minutes."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

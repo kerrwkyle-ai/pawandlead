@@ -1,0 +1,21 @@
+{%- comment -%} Lead & Paw shop card. Params: product, tagline, badge, attrs {%- endcomment -%}
+{%- assign short_title = product.title | remove_first: 'Lead & Paw ' | remove_first: 'Lead &amp; Paw ' -%}
+{%- assign from_price = product.price_min | money -%}
+<div class="dentra-shop-card" {{ attrs }}>
+  <a href="{{ product.url }}" class="dentra-shop-card__link">
+    <div class="dentra-shop-card__media">
+      {%- if product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: product.title, class: 'dentra-shop-card__img' }}
+      {%- else -%}
+        <div class="dentra-shop-card__placeholder"><span class="dentra-caption">{{ short_title }}</span></div>
+      {%- endif -%}
+      {%- if badge != blank -%}<span class="dentra-shop-card__badge">{{ badge }}</span>{%- endif -%}
+    </div>
+    <div class="dentra-shop-card__info">
+      <h3 class="dentra-h3">{{ short_title }}</h3>
+      {%- if tagline != blank -%}<p class="dentra-shop-card__tagline dentra-body-s">{{ tagline }}</p>{%- endif -%}
+      <p class="dentra-shop-card__price">{%- if product.variants.size > 1 -%}From {%- endif -%} {{ from_price }}{%- if product.variants.size > 1 -%} <small>· multipacks save more</small>{%- endif -%}</p>
+    </div>
+  </a>
+  <a href="{{ product.url }}" class="dentra-btn dentra-btn--primary">View — {{ from_price }}</a>
+</div>

@@ -1,0 +1,42 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-disclaimer {
+    background-color: var(--dentra-stone);
+    padding: 32px 24px;
+    border-top: 1px solid var(--dentra-border);
+  }
+  .dentra-disclaimer__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .dentra-disclaimer__text {
+    font-family: var(--dentra-body);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--dentra-deep);
+    opacity: 0.5;
+  }
+</style>
+
+<section class="dentra-disclaimer">
+  <div class="dentra-disclaimer__inner">
+    <p class="dentra-disclaimer__text">{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Medical Disclaimer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Disclaimer text",
+      "default": "This product is not intended to diagnose, treat, cure, or prevent any disease. The information provided is for general informational purposes only and is not a substitute for professional veterinary advice. Always consult your veterinarian before starting any new dental care routine for your pet. Individual results may vary."
+    }
+  ],
+  "presets": [{ "name": "Medical Disclaimer" }]
+}
+{% endschema %}
