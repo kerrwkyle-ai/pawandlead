@@ -53,27 +53,33 @@
 
 <style>
   .dentra-shop__intro { max-width: 40rem; margin: var(--dentra-space-16, 1rem) auto var(--dentra-space-48, 3rem); }
-  .dentra-shop__group { margin: var(--dentra-space-48, 3rem) 0 var(--dentra-space-24, 1.5rem); padding-bottom: var(--dentra-space-12, .75rem); border-bottom: 1px solid var(--dentra-border, #E0DBD4); }
+  .dentra-shop__group { margin: 48px 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--dentra-border, #E0DBD4); }
   .dentra-shop__group:first-of-type { margin-top: 0; }
   .dentra-shop__group-title { margin: 0; }
-  .dentra-shop__group-note { margin: var(--dentra-space-8, .5rem) 0 0; color: var(--dentra-text-secondary, #4A5266); }
-  .dentra-shop__grid { display: grid; grid-template-columns: 1fr; gap: var(--dentra-space-24, 1.5rem); }
-  @media (min-width: 640px) { .dentra-shop__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 990px) { .dentra-shop__grid { grid-template-columns: repeat(3, 1fr); gap: var(--dentra-space-32, 2rem); } }
+  .dentra-shop__group-note { margin: 8px 0 0; color: var(--dentra-text-secondary, #4A5266); }
 
-  .dentra-shop-card { background: var(--dentra-warm-white, #FDFAF6); border: 1px solid var(--dentra-border, #E0DBD4); display: flex; flex-direction: column; overflow: hidden; }
+  .dentra-shop__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (min-width: 750px) { .dentra-shop__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+  @media (min-width: 990px) { .dentra-shop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+
+  .dentra-shop-card { background: var(--dentra-warm-white, #FDFAF6); border: 1px solid var(--dentra-border, #E0DBD4); display: flex; flex-direction: column; min-width: 0; }
   .dentra-shop-card__link { text-decoration: none; color: inherit; display: block; flex: 1; }
-  .dentra-shop-card__media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--dentra-stone, #F3F0EB); }
-  .dentra-shop-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
-  .dentra-shop-card__link:hover .dentra-shop-card__img { transform: scale(1.03); }
-  .dentra-shop-card__placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: var(--dentra-space-16, 1rem); text-align: center; }
-  .dentra-shop-card__badge { position: absolute; top: var(--dentra-space-12, .75rem); left: var(--dentra-space-12, .75rem); background: var(--dentra-sage, #7A9E7E); color: var(--dentra-warm-white, #FDFAF6); font-family: var(--dentra-ui, 'Inter', sans-serif); font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .625rem; }
-  .dentra-shop-card__info { padding: var(--dentra-space-24, 1.5rem) var(--dentra-space-24, 1.5rem) var(--dentra-space-16, 1rem); }
-  .dentra-shop-card__info .dentra-h3 { margin: 0 0 var(--dentra-space-8, .5rem); }
-  .dentra-shop-card__tagline { margin: 0 0 var(--dentra-space-12, .75rem); color: var(--dentra-text-secondary, #4A5266); }
-  .dentra-shop-card__price { font-family: var(--dentra-ui, 'Inter', sans-serif); font-weight: 600; color: var(--dentra-navy, #1A2540); margin: 0; }
+  /* Square frame, whole pack visible: contain, never crop */
+  .dentra-shop-card__media { position: relative; aspect-ratio: 1 / 1; background: var(--dentra-stone, #F3F0EB); padding: 16px; display: flex; align-items: center; justify-content: center; }
+  .dentra-shop-card__img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .dentra-shop-card__placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .dentra-shop-card__badge { position: absolute; top: 10px; left: 10px; background: var(--dentra-sage, #7A9E7E); color: var(--dentra-warm-white, #FDFAF6); font-family: var(--dentra-ui, 'Inter', sans-serif); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 4px 8px; }
+  .dentra-shop-card__info { padding: 16px 16px 12px; }
+  .dentra-shop-card__name { font-family: var(--dentra-ui, 'Inter', sans-serif); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--dentra-navy, #1A2540); margin: 0 0 6px; }
+  .dentra-shop-card__tagline { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--dentra-text-secondary, #4A5266); }
+  .dentra-shop-card__price { font-family: var(--dentra-ui, 'Inter', sans-serif); font-weight: 600; font-size: 15px; color: var(--dentra-navy, #1A2540); margin: 0; }
   .dentra-shop-card__price small { font-weight: 400; color: var(--dentra-text-secondary, #4A5266); }
-  .dentra-shop-card .dentra-btn { margin: 0 var(--dentra-space-24, 1.5rem) var(--dentra-space-24, 1.5rem); width: auto; text-align: center; }
+  .dentra-shop-card .dentra-btn { margin: 0 16px 16px; width: calc(100% - 32px); text-align: center; font-size: 14px; padding: 12px 8px; }
+  @media (max-width: 749px) {
+    .dentra-shop-card__name { font-size: 14px; }
+    .dentra-shop-card__tagline { font-size: 13px; }
+    .dentra-shop-card .dentra-btn { font-size: 13px; padding: 10px 6px; }
+  }
 </style>
 
 {% schema %}

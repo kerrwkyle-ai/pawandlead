@@ -12,10 +12,10 @@
       {%- if badge != blank -%}<span class="dentra-shop-card__badge">{{ badge }}</span>{%- endif -%}
     </div>
     <div class="dentra-shop-card__info">
-      <h3 class="dentra-h3">{{ short_title }}</h3>
+      <h3 class="dentra-shop-card__name">{{ short_title }}</h3>
       {%- if tagline != blank -%}<p class="dentra-shop-card__tagline dentra-body-s">{{ tagline }}</p>{%- endif -%}
       <p class="dentra-shop-card__price">{%- if product.variants.size > 1 -%}From {%- endif -%} {{ from_price }}{%- if product.variants.size > 1 -%} <small>· multipacks save more</small>{%- endif -%}</p>
     </div>
   </a>
-  <a href="{{ product.url }}" class="dentra-btn dentra-btn--primary">View — {{ from_price }}</a>
+  <a href="{{ product.url }}" class="dentra-btn dentra-btn--primary">Shop now — {{ from_price }}</a>
 </div>
