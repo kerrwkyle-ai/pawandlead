@@ -1,23 +1,40 @@
 {%- comment -%}
-  Dentra Homepage FAQ
-  Accordion using native <details>. Consumes brand system tokens.
+  Lead & Paw Homepage FAQ
+  Split layout: heading on the left, accordion on the right.
+  Native <details> accordion. Consumes brand system tokens only.
+  Background defaults to navy (room-to-room rhythm after the stone "How it works" block).
 {%- endcomment -%}
 
-{%- assign bg_class = 'dentra-section--warm' -%}
-{%- if section.settings.background == 'stone' -%}{%- assign bg_class = 'dentra-section--stone' -%}{%- endif -%}
+{%- assign bg_class = 'dentra-section--navy' -%}
+{%- assign faq_theme = 'faq--navy' -%}
+{%- if section.settings.background == 'warm' -%}
+  {%- assign bg_class = 'dentra-section--warm' -%}
+  {%- assign faq_theme = 'faq--warm' -%}
+{%- endif -%}
 
-<section class="dentra-section {{ bg_class }}">
-  <div class="dentra-container--text">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="dentra-h1 dentra-text-center" style="margin-bottom: var(--dentra-space-48);">{{ section.settings.heading }}</h2>
-    {%- endif -%}
+<section class="dentra-section {{ bg_class }} dentra-hp-faq-section {{ faq_theme }}">
+  <div class="dentra-container dentra-hp-faq-section__inner">
+
+    <div class="dentra-hp-faq-section__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dentra-eyebrow dentra-hp-faq-section__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="dentra-h2 dentra-hp-faq-section__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
 
     <div class="dentra-hp-faq">
       {%- for block in section.blocks -%}
         <details class="dentra-hp-faq__item" {{ block.shopify_attributes }}>
           <summary class="dentra-hp-faq__q">
-            <span class="dentra-h4">{{ block.settings.question }}</span>
-            <svg class="dentra-hp-faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span class="dentra-hp-faq__question">{{ block.settings.question }}</span>
+            <span class="dentra-hp-faq__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
           </summary>
           <div class="dentra-hp-faq__a dentra-body">
             {{ block.settings.answer }}
@@ -25,39 +42,133 @@
         </details>
       {%- endfor -%}
     </div>
+
   </div>
 </section>
 
 <style>
+  /* Layout */
+  .dentra-hp-faq-section__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .dentra-hp-faq-section__intro {
+    text-align: left;
+  }
+  @media (min-width: 990px) {
+    .dentra-hp-faq-section__inner {
+      grid-template-columns: 5fr 7fr;
+      gap: 96px;
+      align-items: start;
+    }
+    .dentra-hp-faq-section__intro {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  /* Eyebrow + heading */
+  .dentra-hp-faq-section__eyebrow {
+    margin: 0 0 16px;
+  }
+  .dentra-hp-faq-section__heading {
+    margin: 0;
+  }
+
+  /* Colour roles per background. Text and dividers derive from the palette. */
+  .faq--navy .dentra-hp-faq-section__eyebrow {
+    color: var(--dentra-sage);
+  }
+  .faq--navy .dentra-hp-faq-section__heading {
+    color: var(--dentra-warm-white);
+  }
+  .faq--navy .dentra-hp-faq__item {
+    border-bottom-color: color-mix(in srgb, var(--dentra-warm-white) 18%, transparent);
+  }
+  .faq--navy .dentra-hp-faq__item:first-child {
+    border-top: 1px solid color-mix(in srgb, var(--dentra-warm-white) 18%, transparent);
+  }
+  .faq--navy .dentra-hp-faq__question {
+    color: var(--dentra-warm-white);
+  }
+  .faq--navy .dentra-hp-faq__icon {
+    color: var(--dentra-sage);
+  }
+  .faq--navy .dentra-hp-faq__a {
+    color: color-mix(in srgb, var(--dentra-warm-white) 82%, transparent);
+  }
+
+  .faq--warm .dentra-hp-faq-section__eyebrow {
+    color: var(--dentra-sage-dark);
+  }
+  .faq--warm .dentra-hp-faq-section__heading {
+    color: var(--dentra-navy);
+  }
+  .faq--warm .dentra-hp-faq__item {
+    border-bottom-color: var(--dentra-border);
+  }
+  .faq--warm .dentra-hp-faq__item:first-child {
+    border-top: 1px solid var(--dentra-border);
+  }
+  .faq--warm .dentra-hp-faq__question {
+    color: var(--dentra-navy);
+  }
+  .faq--warm .dentra-hp-faq__icon {
+    color: var(--dentra-sage-dark);
+  }
+  .faq--warm .dentra-hp-faq__a {
+    color: var(--dentra-deep);
+  }
+
+  /* Accordion */
   .dentra-hp-faq__item {
-    border-bottom: 1px solid var(--dentra-border);
+    border-bottom: 1px solid transparent;
   }
   .dentra-hp-faq__q {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--dentra-space-24) 0;
+    gap: 24px;
+    padding: 24px 0;
     cursor: pointer;
     list-style: none;
   }
   .dentra-hp-faq__q::-webkit-details-marker { display: none; }
+  .dentra-hp-faq__q:focus-visible {
+    outline: 2px solid var(--dentra-sage);
+    outline-offset: 4px;
+  }
+  .dentra-hp-faq__question {
+    font-family: var(--dentra-ui);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
   .dentra-hp-faq__icon {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
-    color: var(--dentra-text-secondary);
+    display: inline-flex;
     transition: transform 200ms ease;
+  }
+  .dentra-hp-faq__icon svg {
+    width: 100%;
+    height: 100%;
   }
   .dentra-hp-faq__item[open] .dentra-hp-faq__icon {
     transform: rotate(45deg);
   }
   .dentra-hp-faq__a {
-    padding: 0 0 var(--dentra-space-24);
-    color: var(--dentra-text-body);
+    padding: 0 48px 24px 0;
     line-height: 1.6;
   }
-  .dentra-hp-faq__a p { margin-bottom: var(--dentra-space-12); }
+  .dentra-hp-faq__a p { margin: 0 0 12px; }
   .dentra-hp-faq__a p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 749px) {
+    .dentra-hp-faq__question { font-size: 16px; }
+  }
 </style>
 
 {% schema %}
@@ -69,10 +180,16 @@
       "id": "background",
       "label": "Background",
       "options": [
-        { "value": "warm", "label": "Warm White" },
-        { "value": "stone", "label": "Stone" }
+        { "value": "navy", "label": "Navy" },
+        { "value": "warm", "label": "Warm White" }
       ],
-      "default": "stone"
+      "default": "navy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Good to know"
     },
     {
       "type": "text",
