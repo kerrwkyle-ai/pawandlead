@@ -1,6 +1,7 @@
 {{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
 
 <style>
+  .dentra-anchor-target { scroll-margin-top: 120px; }
   .dentra-collapsible {
     padding: 64px 24px;
   }
@@ -71,7 +72,7 @@
   }
 </style>
 
-<section class="dentra-collapsible" style="background-color: var(--dentra-{{ section.settings.background }});">
+<section class="dentra-collapsible{% if section.settings.anchor != blank %} dentra-anchor-target{% endif %}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %} style="background-color: var(--dentra-{{ section.settings.background }});">
   <div class="dentra-collapsible__inner">
     {% if section.settings.eyebrow != blank %}
       <div class="dentra-collapsible__eyebrow">{{ section.settings.eyebrow }}</div>
@@ -97,6 +98,7 @@
       { "value": "warm-white", "label": "Warm white" },
       { "value": "stone", "label": "Stone" }
     ], "default": "warm-white" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID (for in-page links, e.g. returns-questions)" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "title", "label": "Title" }
   ],
