@@ -61,6 +61,7 @@
     "dental_intro": {
       "type": "dentra-hp-content",
       "settings": {
+        "anchor": "dental-spray",
         "background": "warm",
         "eyebrow": "PRODUCT 1",
         "title": "Most Dental Products Miss the Real Problem",
@@ -130,6 +131,7 @@
     "ear_intro": {
       "type": "dentra-hp-content",
       "settings": {
+        "anchor": "ear-cleaner",
         "background": "stone",
         "eyebrow": "PRODUCT 2",
         "title": "Most Dental Products Miss the Real Problem",
@@ -199,6 +201,7 @@
     "skin_intro": {
       "type": "dentra-hp-content",
       "settings": {
+        "anchor": "skin-spray",
         "background": "warm",
         "eyebrow": "PRODUCT 3",
         "title": "Most Dental Products Miss the Real Problem",

@@ -4,6 +4,9 @@
   .dentra-hp-content {
     padding: 64px 24px;
   }
+  .dentra-anchor-target {
+    scroll-margin-top: 120px;
+  }
   @media (min-width: 750px) {
     .dentra-hp-content { padding: 96px 24px; }
   }
@@ -67,7 +70,7 @@
   }
 </style>
 
-<section class="dentra-hp-content" style="background-color: var(--dentra-{{ section.settings.background }});">
+<section class="dentra-hp-content{% if section.settings.anchor != blank %} dentra-anchor-target{% endif %}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %} style="background-color: var(--dentra-{{ section.settings.background }});">
   <div class="dentra-hp-content__inner">
     {% if section.settings.eyebrow != blank %}
       <div class="dentra-hp-content__eyebrow">{{ section.settings.eyebrow }}</div>
@@ -99,6 +102,7 @@
       { "value": "warm-white", "label": "Warm white" },
       { "value": "stone", "label": "Stone" }
     ], "default": "warm-white" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID (for in-page links, e.g. dental-spray)" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Problem" },
     { "type": "text", "id": "title", "label": "Title", "default": "Most Dental Products Miss the Real Problem" },
     { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Your dog's dental health isn't about fresh breath or clean-looking teeth. It's about what's happening at the gum line — where a sticky bacterial layer called biofilm builds up every single day.</p><p>Chews work on the surface. Water additives are too diluted. Even brushing rarely reaches below the gum line consistently. The gap isn't effort — it's delivery.</p>" }
