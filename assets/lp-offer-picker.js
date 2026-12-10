@@ -229,7 +229,7 @@
       '<path d="M8 1L2 4v4c0 3.5 2.5 6.4 6 7 3.5-.6 6-3.5 6-7V4L8 1z" stroke="currentColor" stroke-width="1.2" fill="none"/>' +
       '<path d="M5.5 8l1.8 1.8L10.5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '</svg>' +
-      '<span>90-day money-back guarantee · Free UK delivery</span>';
+      '<span>30-day money-back guarantee · Free UK delivery</span>';
     picker.appendChild(guarantee);
 
     fieldset.parentNode.insertBefore(picker, fieldset);
@@ -247,7 +247,7 @@
 
     var items = [
       { icon: 'truck', text: 'Free UK Delivery' },
-      { icon: 'shield', text: '90-Day Guarantee' },
+      { icon: 'shield', text: '30-Day Guarantee' },
       { icon: 'clock', text: 'Dispatched in 1–3 business days' }
     ];
 
