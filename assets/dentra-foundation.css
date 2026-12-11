@@ -1,3 +1,36 @@
+/* Spacing, text, layout and motion tokens used across sections.
+   Added so var(--dentra-*) references resolve instead of collapsing. */
+:root {
+  --dentra-space-4: 4px;
+  --dentra-space-8: 8px;
+  --dentra-space-12: 12px;
+  --dentra-space-16: 16px;
+  --dentra-space-24: 24px;
+  --dentra-space-32: 32px;
+  --dentra-space-40: 40px;
+  --dentra-space-48: 48px;
+  --dentra-space-64: 64px;
+  --dentra-space-80: 80px;
+  --dentra-space-96: 96px;
+  --dentra-navy-light: #2A3756;
+  --dentra-navy-muted-text: rgba(253, 250, 246, 0.82);
+  --dentra-cream: var(--dentra-warm-white);
+  --dentra-warm: var(--dentra-warm-white);
+  --dentra-text: var(--dentra-navy);
+  --dentra-text-body: #4A5266;
+  --dentra-text-secondary: #4A5266;
+  --dentra-text-muted: #7A7267;
+  --dentra-transition-base: 200ms ease;
+  --dentra-section-py: 96px;
+  --dentra-section-py-mobile: 64px;
+  --dentra-container-px: 24px;
+  --dentra-container-max: 1200px;
+  --dentra-container-text: 680px;
+}
+@media (max-width: 749px) {
+  :root { --dentra-section-py: 64px; }
+}
+
 /* ============================================
    LEAD & PAW — "Still Current" Brand System
    Foundation CSS — All tokens, typography,
@@ -300,3 +333,5 @@ select {
   white-space: nowrap;
   border-width: 0;
 }
+
+.dentra-text-center { text-align: center; }
