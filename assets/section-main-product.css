@@ -1501,7 +1501,7 @@ a.product__text {
   }
 
   .product--thumbnail_slider .slider-mobile-gutter > .slider-buttons {
-    display: flex;
+    display: flex !important;
     position: absolute;
     top: 50%;
     left: 0;
