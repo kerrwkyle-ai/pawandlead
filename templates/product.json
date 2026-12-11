@@ -90,123 +90,45 @@
         "padding_bottom": 12
       }
     },
-    "pdp_cost": {
+    "pdp_guarantee": {
       "type": "dentra-hp-content",
       "settings": {
-        "background": "sage",
-        "eyebrow": "THE COST OF WAITING",
-        "heading": "£14.99 Per Month vs. £440 at the Vet",
-        "body": "<p>A professional dental cleaning under general anaesthesia costs £200–£700 in the UK. The median across 678 practices is £440. Extractions add £50–£150 per tooth.</p><p>UK vet fees have risen 63% since 2016 — and they're not coming down.</p><p>Lead & Paw costs less per month than a daily dental chew. And unlike a chew, it is applied directly to the gum line, where plaque collects.</p>",
-        "citation": "Sources: Rightvet UK (June 2026, 678 practices); CMA Veterinary Market Investigation, 2024."
-      }
-    },
-    "pdp_ingredients": {
-      "type": "dentra-collapsible",
-      "blocks": {
-        "r2": {
-          "type": "row",
-          "settings": {
-            "title": "What's NOT in Lead & Paw",
-            "content": "<p>No fluoride (toxic to dogs in quantity). No xylitol (toxic to dogs). No alcohol (irritates gums). No artificial colours. No parabens.</p>"
-          }
-        },
-        "r3": {
-          "type": "row",
-          "settings": {
-            "title": "Safety Information",
-            "content": "<p>Lead & Paw is formulated for oral use in dogs and cats. Do not use on animals with known allergies to any listed ingredient. If irritation occurs, discontinue use and consult your veterinarian. Keep out of reach of children. Store in a cool, dry place.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "r2",
-        "r3"
-      ],
-      "settings": {
         "background": "warm",
-        "heading": "Full Ingredient Transparency"
+        "eyebrow": "",
+        "heading": "30-Day Money-Back Guarantee",
+        "body": "<p>Try Lead & Paw for 30 days. If your dog won't tolerate it, or if you're not satisfied for any reason — contact us for a full refund.</p><p>No complicated returns process. No fine print. We'd rather refund a bottle than have an unhappy customer.</p>",
+        "citation": ""
       }
     },
-    "pdp_faq": {
-      "type": "dentra-hp-faq",
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "Will my dog tolerate the spray?",
-            "answer": "<p>Most dogs accept a quick spray far more easily than a toothbrush. There are no bristles pressing against the gums, no holding the mouth open — just a brief mist on the teeth and gum line. Start with one spray and let your dog get used to the routine over 2–3 days.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "How quickly will I see results?",
-            "answer": "<p>Some owners notice changes in breath and at the gum line within a few weeks of consistent daily use. Results vary between dogs. If you don't notice any improvement after 30 days, contact us for a full refund.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Can this remove existing tartar?",
-            "answer": "<p>No spray, water additive, or home care product can remove hardened tartar. Only professional veterinary scaling can do that. What Lead & Paw is designed to do is target the daily biofilm that can lead to new tartar, as part of routine care between professional cleanings.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Is it safe? What's in it?",
-            "answer": "<p>Lead & Paw contains no fluoride (toxic to dogs in quantity), no xylitol (toxic to dogs), and no alcohol (irritates gums). If your dog has a specific health condition or is on medication, consult your vet before starting any new oral care product.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "My dog already has bad teeth — is it too late?",
-            "answer": "<p>If your dog has significant tartar buildup, see your vet first. Lead & Paw works as daily maintenance — it is designed to support daily oral hygiene by targeting the biofilm that forms every day. Many owners use it alongside professional cleanings.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "How long does one bottle last?",
-            "answer": "<p>One 60ml bottle lasts approximately 4–6 weeks with twice-daily use on one dog.</p>"
-          }
-        },
-        "q7": {
-          "type": "question",
-          "settings": {
-            "question": "Is this a replacement for brushing?",
-            "answer": "<p>Brushing remains the veterinary gold standard for mechanical plaque removal. But fewer than 10% of UK dog owners brush regularly — and most dogs won't tolerate it. Lead & Paw provides a practical daily alternative that contacts the teeth and gum line directly. If you can brush as well, even better — the two complement each other.</p>"
-          }
-        },
-        "q8": {
-          "type": "question",
-          "settings": {
-            "question": "What's your returns policy?",
-            "answer": "<p>30-day money-back guarantee. If you're not satisfied for any reason, contact us for a full refund. No questions, no hoops.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6",
-        "q7",
-        "q8"
-      ],
+    "pdp_final_cta": {
+      "type": "dentra-cta",
       "settings": {
-        "background": "stone",
-        "heading": "Frequently Asked Questions"
+        "background": "navy",
+        "heading": "Start Protecting Your Dog's Teeth Today",
+        "subheading": "60ml Dental Spray · Free UK Delivery · 30-Day Money-Back Guarantee",
+        "cta_label": "Add to Cart — £14.99",
+        "cta_link": "/products/yegbong-pet-oral-care-spray-freshens-breath-cleans-teeth-protects-teeth-universal-oral-spray-for-cats-and-dogs"
+      }
+    },
+    "pdp_disclaimer": {
+      "type": "dentra-disclaimer",
+      "settings": {
+        "color_scheme": "",
+        "disclaimer_text": "Lead & Paw is a cosmetic oral care product for pets. It is not a veterinary medicine and is not intended to diagnose, treat, cure, or prevent any disease. If your pet has dental disease, pain, difficulty eating, or any other health concern, please consult a qualified veterinarian. Dental sprays support daily oral hygiene but do not replace professional veterinary dental care when recommended by your vet."
+      }
+    },
+    "179424234342728125": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
       }
     }
   },
   "order": [
     "main",
-    "pdp_cost",
-    "pdp_ingredients",
-    "pdp_faq"
+    "pdp_guarantee",
+    "pdp_final_cta",
+    "pdp_disclaimer",
+    "179424234342728125"
   ]
 }
