@@ -11,7 +11,7 @@
 
 {%- liquid
   assign pct = settings.lp_crosssell_pct | default: 15
-  assign handles_raw = settings.lp_crosssell_handles | default: 'dentra-dental-spray,lead-paw-ear-cleaner,lead-paw-skin-soothing-spray,lead-paw-paw-balm,lead-paw-hands-free-walking-set,lead-paw-pet-wipes'
+  assign handles_raw = settings.lp_crosssell_handles | default: 'yegbong-pet-oral-care-spray-freshens-breath-cleans-teeth-protects-teeth-universal-oral-spray-for-cats-and-dogs,yegbong-dog-ear-cleaner-contains-mint-for-gentle-odor-free-daily-care,pet-skin-care-spray,lead-paw-paw-balm,lead-paw-hands-free-walking-set,lead-paw-pet-wipes'
   assign handles = handles_raw | split: ','
   assign in_cart = ''
   for item in cart.items

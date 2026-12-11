@@ -13,7 +13,7 @@
         "p_dental": {
           "type": "product",
           "settings": {
-            "product": "dentra-dental-spray",
+            "product": "yegbong-pet-oral-care-spray-freshens-breath-cleans-teeth-protects-teeth-universal-oral-spray-for-cats-and-dogs",
             "tagline": "Targets plaque at the gum line — no brushing, no chews.",
             "badge": "Best seller"
           }
@@ -21,7 +21,7 @@
         "p_ear": {
           "type": "product",
           "settings": {
-            "product": "lead-paw-ear-cleaner",
+            "product": "yegbong-dog-ear-cleaner-contains-mint-for-gentle-odor-free-daily-care",
             "tagline": "Gentle mint cleanser for waxy, itchy or smelly ears.",
             "badge": ""
           }
@@ -29,7 +29,7 @@
         "p_skin": {
           "type": "product",
           "settings": {
-            "product": "lead-paw-skin-soothing-spray",
+            "product": "pet-skin-care-spray",
             "tagline": "A fine mist that stays on the skin your dog keeps scratching.",
             "badge": ""
           }
