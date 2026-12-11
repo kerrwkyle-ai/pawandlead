@@ -46,7 +46,7 @@
 
   function buildPicker(fieldset, variants, product) {
     var variantPrices = {};
-    var singlePrice = 14.99;
+    var singlePrice = 19.99;
 
     if (product && product.variants) {
       product.variants.forEach(function (v) {
