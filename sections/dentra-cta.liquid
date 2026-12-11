@@ -7,6 +7,26 @@
 {%- if section.settings.background == 'sage' -%}{%- assign bg_class = 'dentra-section--sage' -%}{%- endif -%}
 {%- if section.settings.background == 'warm' -%}{%- assign bg_class = 'dentra-section--warm' -%}{%- endif -%}
 
+<style>
+  .dentra-cta-btn {
+    display: inline-block;
+    font-family: var(--dentra-ui, inherit);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .dentra-cta-btn--light { background: var(--dentra-warm-white, #FDFAF6); color: var(--dentra-navy, #1B2A4A); }
+  .dentra-cta-btn--primary { background: var(--dentra-sage, #5B7B6F); color: #FDFAF6; }
+  .dentra-cta-btn:hover { opacity: 0.9; }
+  @media (max-width: 749px) { .dentra-cta-btn { display: block; width: 100%; box-sizing: border-box; } }
+</style>
 <section class="dentra-section {{ bg_class }}">
   <div class="dentra-container--text dentra-text-center">
     {%- if section.settings.heading != blank -%}
@@ -19,9 +39,9 @@
 
     {%- if section.settings.cta_label != blank -%}
       {%- if section.settings.background == 'navy' -%}
-        <a href="{{ section.settings.cta_link }}" class="dentra-btn dentra-btn--full-mobile" style="background: var(--dentra-warm-white); color: var(--dentra-navy);">{{ section.settings.cta_label }}</a>
+        <a href="{{ section.settings.cta_link }}" class="dentra-cta-btn dentra-cta-btn--light">{{ section.settings.cta_label }}</a>
       {%- else -%}
-        <a href="{{ section.settings.cta_link }}" class="dentra-btn dentra-btn--primary dentra-btn--full-mobile">{{ section.settings.cta_label }}</a>
+        <a href="{{ section.settings.cta_link }}" class="dentra-cta-btn dentra-cta-btn--primary">{{ section.settings.cta_label }}</a>
       {%- endif -%}
     {%- endif -%}
   </div>
