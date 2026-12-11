@@ -19,6 +19,22 @@ if (!customElements.get('media-gallery')) {
             .addEventListener('click', this.setActiveMedia.bind(this, mediaToSwitch.dataset.target, false));
         });
         if (this.dataset.desktopLayout.includes('thumbnail') && this.mql.matches) this.removeListSemantic();
+
+        this.elements.viewer.querySelectorAll('.slider-button').forEach((button) => {
+          const direction = button.name === 'next' ? 1 : -1;
+          button.addEventListener('click', this.onViewerArrowClick.bind(this, direction), { capture: true });
+        });
+      }
+
+      onViewerArrowClick(direction, event) {
+        if (!this.dataset.desktopLayout.includes('thumbnail') || !this.mql.matches) return;
+        event.stopImmediatePropagation();
+
+        const items = Array.from(this.elements.thumbnails.querySelectorAll('[data-target]'));
+        if (!items.length) return;
+        const currentIndex = items.findIndex((item) => item.querySelector('button[aria-current="true"]'));
+        const nextIndex = (currentIndex + direction + items.length) % items.length;
+        items[nextIndex].querySelector('button').click();
       }
 
       onSlideChanged(event) {
