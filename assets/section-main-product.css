@@ -1503,8 +1503,8 @@ a.product__text {
     display: flex;
     position: absolute;
     top: 50%;
-    left: -60px;
-    right: -60px;
+    left: -36px;
+    right: -36px;
     transform: translateY(-50%);
     justify-content: space-between;
     align-items: center;
@@ -1519,8 +1519,8 @@ a.product__text {
 
   .product--thumbnail_slider .slider-mobile-gutter > .slider-buttons .slider-button {
     pointer-events: auto;
-    width: 44px;
-    height: 44px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background-color: var(--dentra-warm-white, #FDFAF6);
     border: 1px solid var(--dentra-border, #E5DED3);
