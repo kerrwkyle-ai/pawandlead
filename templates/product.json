@@ -22,24 +22,6 @@
           "type": "description",
           "settings": {}
         },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button",
-            "swatch_shape": "none"
-          }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": false
-          }
-        },
         "trust_line": {
           "type": "text",
           "settings": {
@@ -67,9 +49,6 @@
         "title",
         "price",
         "description",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
         "tab_use",
         "tab_not",
         "trust_line"
@@ -335,10 +314,18 @@
         "color_scheme": "",
         "disclaimer_text": "Lead & Paw is a cosmetic oral care product for pets. It is not a veterinary medicine and is not intended to diagnose, treat, cure, or prevent any disease. If your pet has dental disease, pain, difficulty eating, or any other health concern, please consult a qualified veterinarian. Dental sprays support daily oral hygiene but do not replace professional veterinary dental care when recommended by your vet."
       }
+    },
+    "pack_selector": {
+      "type": "dentra-pack-selector",
+      "settings": {
+        "heading": "Choose your pack",
+        "best_value_quantity": 3
+      }
     }
   },
   "order": [
     "main",
+    "pack_selector",
     "pdp_trust_bar",
     "pdp_problem",
     "pdp_why_fail",
