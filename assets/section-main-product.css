@@ -1497,14 +1497,15 @@ a.product__text {
 @media screen and (min-width: 750px) {
   .product--thumbnail_slider .slider-mobile-gutter {
     position: relative;
+    padding: 0 40px;
   }
 
   .product--thumbnail_slider .slider-mobile-gutter > .slider-buttons {
     display: flex;
     position: absolute;
     top: 50%;
-    left: -36px;
-    right: -36px;
+    left: 0;
+    right: 0;
     transform: translateY(-50%);
     justify-content: space-between;
     align-items: center;
