@@ -1,0 +1,69 @@
+{{ 'dentra-foundation.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .dentra-sub-note {
+    padding: 48px 24px;
+    background-color: var(--dentra-stone);
+    border-top: 1px solid var(--dentra-border);
+    border-bottom: 1px solid var(--dentra-border);
+  }
+  .dentra-sub-note--warm-white { background-color: var(--dentra-warm-white); }
+  .dentra-sub-note__inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .dentra-sub-note__eyebrow {
+    font-family: var(--dentra-ui);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dentra-sage-dark);
+    margin-bottom: 12px;
+  }
+  .dentra-sub-note__title {
+    font-family: var(--dentra-display);
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: var(--dentra-navy);
+    margin-bottom: 12px;
+  }
+  .dentra-sub-note__body {
+    font-family: var(--dentra-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dentra-text-body);
+  }
+</style>
+
+<section class="dentra-sub-note dentra-sub-note--{{ section.settings.background }}">
+  <div class="dentra-sub-note__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="dentra-sub-note__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="dentra-sub-note__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.body != blank -%}
+      <p class="dentra-sub-note__body">{{ section.settings.body }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Subscription note",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "stone", "options": [
+      { "value": "stone", "label": "Stone" },
+      { "value": "warm-white", "label": "Warm white" }
+    ]},
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Subscribe & Save" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Subscriptions coming soon" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "We're working on a subscription option for regular deliveries. For now, you can order one-off below." }
+  ],
+  "presets": [{ "name": "Subscription note" }]
+}
+{% endschema %}
