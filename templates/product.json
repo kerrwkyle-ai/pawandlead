@@ -89,9 +89,123 @@
         "padding_top": 36,
         "padding_bottom": 12
       }
+    },
+    "pdp_trust_bar": {
+      "type": "dentra-trust-bar",
+      "settings": {
+        "color_scheme": "",
+        "item_1": "Free UK Delivery (7–12 Days)",
+        "item_2": "30-Day Money-Back Guarantee",
+        "item_3": "No Brushing Required"
+      }
+    },
+    "pdp_problem": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "stone",
+        "eyebrow": "THE HIDDEN PROBLEM",
+        "heading": "Bad Breath Isn't a Dog Thing. It's a Disease Signal.",
+        "body": "<p>That smell coming from your dog's mouth? It's not food. It's not normal.</p><p>It's volatile sulphur compounds — hydrogen sulphide and methyl mercaptan — produced by bacteria metabolising protein in an uncontrolled oral environment.</p><p>Periodontal disease is common in adult dogs. Bad breath is often one of the first signs owners notice. Most owners don't find out until the vet quotes them £300–£700 for a dental cleaning under general anaesthesia.</p>",
+        "citation": "Sources: PDSA / British Veterinary Dental Association; O'Neill et al., Journal of Small Animal Practice, 2021."
+      }
+    },
+    "pdp_why_fail": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "WHY NOTHING HAS WORKED",
+        "heading": "The Products You've Tried Weren't Broken. They Were Solving the Wrong Problem.",
+        "body": "<p>Dental chews scrub the chewing surfaces of teeth. But periodontal disease starts at the gum line and in the pockets between tooth and gum — places a chew never touches.</p><p>Water additives dissolve into the bowl. The active ingredients are diluted across 500ml of water and contact the teeth for a few seconds during drinking.</p><p>Breath fresheners mask the smell with mint. The bacteria producing the smell carry on undisturbed.</p><p>Every one of these products addresses a symptom. None of them reach the cause. That's not a failure of effort. It's a failure of targeting.</p>",
+        "citation": ""
+      }
+    },
+    "pdp_biofilm": {
+      "type": "dentra-hp-split",
+      "settings": {
+        "background": "stone",
+        "image_position": "left",
+        "image": "shopify://shop_images/hf_20260828_230521_cfab3d30-de15-4bdd-9209-82ea8a3d1aa5.png",
+        "image_alt": "Scientific illustration of biofilm formation on tooth surface",
+        "eyebrow": "THE SCIENCE",
+        "heading": "The Invisible Fortress Protecting Your Dog's Plaque",
+        "body": "<p>Plaque isn't a residue. It's a biofilm — a structured, living community of bacteria embedded in a protective matrix they secrete themselves.</p><p>Pioneer bacteria bind to the tooth surface first. They modify it, making it stickier for the next wave. Within 24–48 hours, the colony is established inside a protective shield.</p><p>Bacteria inside a mature biofilm are dramatically more resistant to antimicrobials than free-floating bacteria. That's why breath freshens for 30 minutes — the spray killed what was outside the walls, but the fortress repopulated the saliva within the hour.</p><p>Most products never get inside.</p>",
+        "citation": "Holcombe et al., \"Early Canine Plaque Biofilms,\" PLOS ONE, December 2014.",
+        "cta_label": "",
+        "cta_link": ""
+      }
+    },
+    "pdp_difference": {
+      "type": "dentra-hp-split",
+      "settings": {
+        "background": "warm",
+        "image_position": "right",
+        "image": "shopify://shop_images/hf_20260828_224242_a2855605-9902-4fe7-96ee-6bed5dad0a56.png",
+        "image_alt": "Lead & Paw spray being applied directly to dog teeth and gum line",
+        "eyebrow": "THE DENTRA APPROACH",
+        "heading": "Direct to the Teeth. Direct to the Gum Line. No Dilution.",
+        "body": "<p>Lead & Paw is an oral spray — not a water additive, not a chew, not a powder you hope your dog eats.</p><p>You lift the lip, spray directly onto the teeth and gum line, and the active ingredients contact the surfaces where biofilm forms. No dilution. No reliance on your dog choosing to drink.</p><p>The gum line — the junction between tooth and gum where plaque collects — is exactly where a targeted spray delivers.</p><p>This isn't a bigger promise. It's a different delivery method. And the difference is the distance between the active ingredients and the biofilm they need to reach.</p>",
+        "citation": "",
+        "cta_label": "Add Lead & Paw to Cart — £14.99",
+        "cta_link": "/products/yegbong-pet-oral-care-spray-freshens-breath-cleans-teeth-protects-teeth-universal-oral-spray-for-cats-and-dogs"
+      }
+    },
+    "pdp_how_to_use": {
+      "type": "dentra-hp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Lift & Spray",
+            "text": "Gently lift your dog's lip and spray directly onto the teeth and gum line. Two sprays per side."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Let It Work",
+            "text": "The formula contacts the tooth surface and gum line where biofilm forms. No rinsing, no wiping, no brushing needed."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Repeat Daily",
+            "text": "Use morning and evening as part of a daily routine."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "background": "stone",
+        "eyebrow": "HOW TO USE",
+        "heading": "Three Steps. Ten Seconds. Every Day.",
+        "note": "Works best as part of a consistent daily routine. Not a replacement for professional veterinary dental care when recommended by your vet.",
+        "anchor_id": "how-to-use"
+      }
+    },
+    "pdp_expectations": {
+      "type": "dentra-hp-content",
+      "settings": {
+        "background": "warm",
+        "eyebrow": "REALISTIC EXPECTATIONS",
+        "heading": "What You'll Notice — and When",
+        "body": "<p><strong>Days 1–3:</strong> Your dog gets used to the routine. Start with one spray per side and build to two. Some dogs accept it immediately; others need a few days.</p><p><strong>Days 4–7:</strong> Some owners notice fresher breath. Results vary between dogs.</p><p><strong>Weeks 2–4:</strong> Some owners notice changes at the gum line. Results vary between dogs.</p><p><strong>Month 2+:</strong> Consistent daily use is part of ongoing oral hygiene. The spray is designed to target the biofilm that forms each day.</p><p><strong>What we won't promise:</strong> We won't tell you this removes hardened tartar — only professional veterinary scaling can do that. We won't tell you this replaces your vet. What it does is support daily dental defence between vet visits, targeting the biofilm that creates new plaque every day.</p>",
+        "citation": ""
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "pdp_trust_bar",
+    "pdp_problem",
+    "pdp_why_fail",
+    "pdp_biofilm",
+    "pdp_difference",
+    "pdp_how_to_use",
+    "pdp_expectations"
   ]
 }
